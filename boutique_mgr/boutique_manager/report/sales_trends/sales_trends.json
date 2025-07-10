@@ -1,0 +1,42 @@
+{
+ "add_total_row": 1,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2025-07-10 13:16:27.936758",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "default": "Monthly",
+   "fieldname": "period",
+   "fieldtype": "Select",
+   "label": "Period",
+   "mandatory": 1,
+   "options": "Monthly\\nQuarterly\\nYearly",
+   "wildcard_filter": 1
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letterhead": null,
+ "modified": "2025-07-10 15:24:31.351598",
+ "modified_by": "Administrator",
+ "module": "Boutique Manager",
+ "name": "Sales Trends",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "import frappe\nfrom frappe.utils import getdate\n\ndef execute(filters=None):\n    # Setup columns\n    columns = [\n        {\"label\": \"Period\", \"fieldname\": \"period\", \"fieldtype\": \"Data\", \"width\": 150},\n        {\"label\": \"Number of Orders\", \"fieldname\": \"total_orders\", \"fieldtype\": \"Int\", \"width\": 120},\n        {\"label\": \"Total Revenue\", \"fieldname\": \"total_revenue\", \"fieldtype\": \"Currency\", \"width\": 120},\n    ]\n    data = []\n    period = (filters or {}).get(\"period\", \"Monthly\")\n\n    # Build SQL based on period\n    if period == \"Monthly\":\n        sql = \"\"\"\n            SELECT\n                CONCAT(MONTHNAME(order_date), ' ', YEAR(order_date)) as period,\n                COUNT(name) as total_orders,\n                SUM(total_amount) as total_revenue\n            FROM `tabBoutique Order`\n            WHERE order_date IS NOT NULL\n            GROUP BY YEAR(order_date), MONTH(order_date)\n            ORDER BY YEAR(order_date) DESC, MONTH(order_date) DESC\n        \"\"\"\n    elif period == \"Quarterly\":\n        sql = \"\"\"\n            SELECT\n                CONCAT('Q', QUARTER(order_date), ' ', YEAR(order_date)) as period,\n                COUNT(name) as total_orders,\n                SUM(total_amount) as total_revenue\n            FROM `tabBoutique Order`\n            WHERE order_date IS NOT NULL\n            GROUP BY YEAR(order_date), QUARTER(order_date)\n            ORDER BY YEAR(order_date) DESC, QUARTER(order_date) DESC\n        \"\"\"\n    else:  # Yearly\n        sql = \"\"\"\n            SELECT\n                YEAR(order_date) as period,\n                COUNT(name) as total_orders,\n                SUM(total_amount) as total_revenue\n            FROM `tabBoutique Order`\n            WHERE order_date IS NOT NULL\n            GROUP BY YEAR(order_date)\n            ORDER BY YEAR(order_date) DESC\n        \"\"\"\n\n    # Fetch data\n    data = frappe.db.sql(sql, as_dict=1)\n    return columns, data\n",
+ "ref_doctype": "Boutique Order",
+ "report_name": "Sales Trends",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Boutique Manager"
+  }
+ ],
+ "timeout": 0
+}
