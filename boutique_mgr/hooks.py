@@ -4,7 +4,8 @@ app_publisher = "Sada"
 app_description = "Boutique"
 app_email = "sadanand@cognitionx.tech"
 app_license = "mit"
-
+app_include_css = "/assets/boutique_mgr/css/style.css"
+web_include_css = "/assets/boutique_mgr/css/style.css"
 # Apps
 # ------------------
 
