@@ -9,7 +9,8 @@
   "customer_name",
   "phone_number",
   "email",
-  "address"
+  "address",
+  "boutique"
  ],
  "fields": [
   {
@@ -43,12 +44,18 @@
    "in_list_view": 1,
    "label": "Address",
    "max_height": "100px"
+  },
+  {
+   "fieldname": "boutique",
+   "fieldtype": "Link",
+   "label": "Boutique Details",
+   "options": "Boutique Details"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-08 20:11:32.712431",
+ "modified": "2025-07-15 14:31:54.256881",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Customer",
@@ -68,6 +75,7 @@
    "write": 1
   }
  ],
+ "quick_entry": 1,
  "row_format": "Dynamic",
  "sort_field": "creation",
  "sort_order": "DESC",
