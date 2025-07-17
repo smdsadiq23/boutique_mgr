@@ -94,5 +94,6 @@
     --sidebar-select-color: var(--selected);
     --invert-neutral: var(--primary);
     --disabled-control-bg: var(--bodyBG);
-    /* ---------------- end ------------- */
+    --btn-default-hover-bg: var(--btnDefault)
+        /* ---------------- end ------------- */
 }

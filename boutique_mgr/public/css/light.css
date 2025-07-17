@@ -35,9 +35,13 @@
     --inputBg: #ffffff;
     --tableHead: #B2D875;
     --tableRowBorder: #B2D875;
-    --iconBG: #ffffff;
-    --iconColor: #444050;
+    /* --iconBG: #ffffff;
+    --iconColor: #444050; */
     --popupBG: rgba(0, 0, 0, 0.75);
+    --btnDefault: #ffffff;
+    --primaryText: #96BE37;
+    --rowSelected: #1e2a4f;
+
 
     /* font*/
     --fontFamily: 'Aptos', sans-serif;
@@ -72,12 +76,12 @@
     --table-border-color: var(--inputBorder);
     --checkbox-size: 18px;
     --text-muted: var(--textSecond);
-    --icon-stroke: var(--iconColor);
-    --icon-fill: var(--iconBG);
+    /* --icon-stroke: var(--iconColor);
+    --icon-fill: var(--iconBG); */
     --modal-bg: var(--bodyBG);
     --sidebar-select-color: var(--selected);
     --invert-neutral: var(--primary);
     --disabled-control-bg: var(--bodyBG);
-
-    /* ---------------- end ------------- */
+    --btn-default-hover-bg: var(--btnDefault)
+        /* ---------------- end ------------- */
 }

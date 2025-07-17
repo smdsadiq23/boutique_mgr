@@ -61,10 +61,20 @@ input[type=checkbox]:focus {
     height: var(--btn-height) !important;
     color: var(--textPrimary) !important;
     padding: 0px 16px !important;
-    display: inline-flex !important;
+    /* display: inline-flex !important;
     align-items: center !important;
-    justify-content: center !important;
+    justify-content: center !important; */
     white-space: nowrap !important;
+    transition: 0.3s;
+}
+
+a.btn.btn-default.btn-sm.list-sidebar-button {
+    padding: 7px 8px !important;
+}
+
+.btn:hover {
+    /* background-color: inherit !important; */
+    background-image: linear-gradient(rgba(21, 21, 21, 0.075) 0 0);
 }
 
 .icon-btn {
@@ -72,7 +82,9 @@ input[type=checkbox]:focus {
 }
 
 .btn.btn-default {
-    background-color: var(--btnDefault)
+    background-color: var(--btnDefault);
+    border: 1px solid var(--inputBorder);
+    box-shadow: var(--box-shadow-db);
 }
 
 .btn-secondary {
