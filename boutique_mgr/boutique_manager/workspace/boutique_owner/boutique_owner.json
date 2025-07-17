@@ -1,7 +1,7 @@
 {
  "app": "boutique_mgr",
  "charts": [],
- "content": "[{\"id\":\"fTqSGGIsLS\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Boutique Owner</span>\",\"col\":12}},{\"id\":\"bHG6mRtRZ4\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":6}}]",
+ "content": "[{\"id\":\"Cn5AnLpBlp\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Boutique Details\",\"col\":6}},{\"id\":\"bHG6mRtRZ4\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":6}},{\"id\":\"7eqKcumQKm\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pending Payments\",\"col\":6}}]",
  "creation": "2025-07-14 12:49:01.814883",
  "custom_blocks": [],
  "docstatus": 0,
@@ -65,7 +65,7 @@
    "type": "Link"
   }
  ],
- "modified": "2025-07-15 22:29:36.451151",
+ "modified": "2025-07-16 11:56:54.149654",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Owner",
@@ -73,14 +73,29 @@
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
- "quick_lists": [],
+ "quick_lists": [
+  {
+   "document_type": "Boutique Details",
+   "label": "Boutique Details",
+   "quick_list_filter": "[]"
+  }
+ ],
  "roles": [
   {
    "role": "Boutique Owner"
   }
  ],
  "sequence_id": 24.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Pending Payments",
+   "link_to": "Pending Paymets",
+   "report_ref_doctype": "Boutique Order",
+   "type": "Report"
+  }
+ ],
  "title": "Boutique Owner",
  "type": "Workspace"
 }

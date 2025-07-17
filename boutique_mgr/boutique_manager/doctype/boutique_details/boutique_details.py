@@ -40,7 +40,7 @@ def create_boutique_permissions(doc):
     manager_user = getattr(doc, "manager", None)
     frappe.db.delete("User Permission", {"allow": "Boutique Details", "for_value": doc.name})
     for user in filter(None, [owner_user, manager_user]):
-        for doctype in ["Boutique Details", "Customer", "Garment Type"]:
+        for doctype in ["Boutique Details", "Customer", "Garment Type", "Boutique Order"]:
             frappe.get_doc({
                 "doctype": "User Permission",
                 "user": user,
