@@ -23,6 +23,8 @@ app_include_js = "/assets/boutique_mgr/js/theme_toggle.js"
 # 	}
 # ]
 
+#link css assetss
+
 # Includes in <head>
 # ------------------
 
