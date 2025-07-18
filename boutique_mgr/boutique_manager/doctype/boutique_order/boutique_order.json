@@ -1,12 +1,14 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:BO-{customer}-{order_date}",
+ "autoname": "format:{order_number}-{customer}-{order_date}",
  "creation": "2025-07-08 19:37:53.850879",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "customer",
+  "order_number",
+  "boutique",
   "order_date",
   "delivery_date",
   "status",
@@ -81,12 +83,27 @@
    "label": "Customer",
    "options": "Customer",
    "reqd": 1
+  },
+  {
+   "fieldname": "boutique",
+   "fieldtype": "Link",
+   "label": "Boutique",
+   "options": "Boutique Details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "order_number",
+   "fieldtype": "Data",
+   "label": "Order Number",
+   "reqd": 1,
+   "unique": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "is_calendar_and_gantt": 1,
  "links": [],
- "modified": "2025-07-10 12:56:46.461250",
+ "modified": "2025-07-15 23:35:09.578287",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Order",
@@ -102,6 +119,18 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Boutique Manager",
    "share": 1,
    "write": 1
   }
