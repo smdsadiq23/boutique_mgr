@@ -1,0 +1,99 @@
+:root {
+    /* colors */
+    --primary: #96BE37;
+    --primary-disable: #B2D875;
+    --primary-light: #CCE5A3;
+    --secondary: #18213C;
+    --secondary: #18213C;
+    --info: #1CC3E6;
+    --success: #5ECD79;
+    --warning: #FFCA41;
+    --dangerCogX: #FF4E51;
+    --light: #F8F7FA;
+    --dark: #18213C;
+    --bodyBG: #1E2A4F;
+    --paperBG: #18213C;
+    --tableHeadBG: #ffffff;
+    --chatBG: #18213C;
+    --trackBG: #18213C;
+    --grayLight: #FAFAFA;
+    --outLineBorder: #2a3f7c;
+    --hoverBG: #F3F2F3;
+    --textPrimary: #ffffff;
+    --textSecond: #bdbdbd;
+    --selected: #18213C;
+    --devider: #18213C;
+    --inputBorder: #2a3f7c;
+    --inputBorderActive: #2a3f7c;
+    --secondary-light: #999CA6;
+    --navy-blue: #1E2A4F;
+    --dark-navy-blue: #18213C;
+    --white: #ffffff;
+    --black: #000000;
+    --tealBlue: #3B9BAE;
+    --orange: #FE863B;
+    --pink: #FE3B87;
+    --inputBg: #1E2A4F;
+    --tableHead: #B2D875;
+    --tableRowBorder: #B2D875;
+    --tableBodyBg: #1E2A4F;
+    --btnSecondaryBg: #1b2c61;
+    --iconBG: #18213C;
+    --iconColor: #ffffff;
+    --iconHoverColor: #18213C;
+    --btnDefault: #296082;
+    --primaryText: #96BE37;
+    --rowSelected: #1e2a4f;
+
+
+    --bgPopup: rgb(0 0 0 / 55%);
+    --popupBG: rgba(0, 0, 0, 0.75);
+
+    /* font*/
+    --fontFamily: 'Aptos', sans-serif;
+    --headingsFontWeight: 500;
+    --fontWeight-400: 400;
+    --fontWeight-500: 500;
+    --fontWeight-600: 600;
+
+    --box-shadow-M: 0 4px 24px rgba(0, 0, 0, .08);
+    --box-shadow-db: 0 3px 12px rgba(47, 43, 61, 0.14), 0 0 transparent, 0 0 transparent;
+    --br-5: 5px;
+    --br-10: 10px;
+    --br-15: 15px;
+
+
+    /*------------ overwrite frappe variables ----------*/
+    --gray-400: var(--textSecond);
+    --gray-500: var(--textSecond);
+    --gray-600: var(--textPrimary);
+    --gray-6700: var(--textPrimary);
+    --gray-800: var(--textPrimary);
+    --gray-900: var(--textPrimary);
+    --text-sm: 14px;
+    --weight-regular: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --text-color: var(--textPrimary);
+    --input-height: 36px;
+    --border-radius-sm: 4px;
+    --btn-primary: var(--primary);
+    --btn-height: 36px;
+    --bg-color: var(--bodyBG);
+    --fg-color: var(--paperBG);
+    --border-color: var(--inputBorder);
+    --card-bg: var(--paperBG);
+    --danger: var(--dangerCogX);
+    --border-radius-md: 10px;
+    --table-border-color: var(--inputBorder);
+    --checkbox-size: 18px;
+    --text-muted: var(--textSecond);
+    --icon-stroke: var(--iconColor);
+    --icon-fill: var(--iconColor);
+    --modal-bg: var(--bodyBG);
+    --sidebar-select-color: var(--selected);
+    --invert-neutral: var(--primary);
+    --disabled-control-bg: var(--bodyBG);
+    --btn-default-hover-bg: var(--btnDefault)
+        /* ---------------- end ------------- */
+}
