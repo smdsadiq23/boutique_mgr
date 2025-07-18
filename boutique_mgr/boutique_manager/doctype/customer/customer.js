@@ -33,5 +33,21 @@ frappe.ui.form.on('Customer', {
         }
       }
     });
-  }
+  },
+
+   validate: function (frm) {
+        validate_phone(frm);
+    }
 });
+
+
+// Helper function for phone validation
+function validate_phone(frm) {
+    const phone = frm.doc.phone_number;
+    const phoneRegex = /^[6-9]\d{9}$/;
+
+    if (phone && !phoneRegex.test(phone)) {
+        frappe.msgprint(__('Please enter a valid 10-digit Indian phone number starting with 6-9'));
+        frappe.validated = false;
+    }
+}
