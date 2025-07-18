@@ -37,10 +37,11 @@
     --tableRowBorder: #B2D875;
     /* --iconBG: #ffffff;
     --iconColor: #444050; */
-    --popupBG: rgba(0, 0, 0, 0.75);
+    --popupBG: rgb(255 255 255 / 0%);
     --btnDefault: #ffffff;
     --primaryText: #96BE37;
-    --rowSelected: #1e2a4f;
+    --rowSelected: #B2D875;
+    --checkBoxBg: #F8F7FA;
 
 
     /* font*/
@@ -58,15 +59,16 @@
 
 
     /*------------ overwrite frappe variables ----------*/
+
     --text-sm: 14px;
     --weight-regular: 500;
     --weight-semibold: 600;
     --weight-bold: 700;
     --text-color: var(--textPrimary);
-    --input-height: 36px;
+    /* --input-height: 36px; */
     --border-radius-sm: 4px;
     --btn-primary: var(--primary);
-    --btn-height: 36px;
+    /* --btn-height: 36px; */
     --bg-color: var(--bodyBG);
     --fg-color: var(--paperBG);
     --border-color: var(--inputBorder);

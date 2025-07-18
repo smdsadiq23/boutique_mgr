@@ -13,34 +13,34 @@ header {
 
 .search-bar {
     border-radius: var(--border-radius-sm);
-    box-shadow: var(--box-shadow-db);
+    /* box-shadow: var(--box-shadow-db); */
 }
 
 .search-bar .awesomplete input {
-    height: var(--input-height);
+    /* height: var(--input-height); */
     background: var(--inputBg);
 }
 
 input[type=checkbox] {
     border: 1px solid var(--inputBorder);
-    background-color: var(--light);
+    background-color: var(--checkBoxBg);
 }
 
 input[type=checkbox]:focus {
     box-shadow: none;
-    background-color: var(--light);
+    background-color: var(--checkBoxBg);
 }
 
 .awesomplete {
-    height: var(--input-height);
+    /* height: var(--input-height); */
     background: var(--inputBg);
 }
 
 .form-control {
     border: 1px solid var(--inputBorder);
     border-radius: var(--border-radius-sm);
-    box-shadow: var(--box-shadow-db);
-    height: var(--input-height);
+    /* box-shadow: var(--box-shadow-db); */
+    /* height: var(--input-height); */
     background-color: var(--inputBg) !important;
 }
 
@@ -60,7 +60,7 @@ input[type=checkbox]:focus {
 .btn {
     height: var(--btn-height) !important;
     color: var(--textPrimary) !important;
-    padding: 0px 16px !important;
+    /* padding: 0px 16px !important; */
     /* display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important; */
@@ -69,7 +69,7 @@ input[type=checkbox]:focus {
 }
 
 a.btn.btn-default.btn-sm.list-sidebar-button {
-    padding: 7px 8px !important;
+    /* padding: 7px 8px !important; */
 }
 
 .btn:hover {
@@ -84,7 +84,7 @@ a.btn.btn-default.btn-sm.list-sidebar-button {
 .btn.btn-default {
     background-color: var(--btnDefault);
     border: 1px solid var(--inputBorder);
-    box-shadow: var(--box-shadow-db);
+    /* box-shadow: var(--box-shadow-db); */
 }
 
 .btn-secondary {
@@ -92,7 +92,7 @@ a.btn.btn-default.btn-sm.list-sidebar-button {
 }
 
 .form-page {
-    box-shadow: var(--box-shadow-db) !important;
+    /* box-shadow: var(--box-shadow-db) !important; */
 }
 
 .form-grid {
@@ -189,9 +189,22 @@ span.section-title {
 .field {
     background-color: var(--paperBG) !important;
     border: 1px solid var(--inputBorder) !important;
-    box-shadow: var(--box-shadow-db);
+    /* box-shadow: var(--box-shadow-db); */
 }
 
 .no-ul {
     text-decoration: unset !important;
+}
+
+.modal {
+    background: var(--popupBG);
+    backdrop-filter: blur(2px);
+}
+
+.ql-toolbar.ql-snow {
+    background-color: var(--paperBG)
+}
+
+.btn-file-upload :hover {
+    background: transparent;
 }
