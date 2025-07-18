@@ -44,10 +44,11 @@
     --btnDefault: #296082;
     --primaryText: #96BE37;
     --rowSelected: #1e2a4f;
+    --checkBoxBg: #296082;
 
 
     --bgPopup: rgb(0 0 0 / 55%);
-    --popupBG: rgba(0, 0, 0, 0.75);
+    --popupBG: linear-gradient(to bottom right, rgb(24 33 60 / 82%), rgb(24 33 60 / 72%));
 
     /* font*/
     --fontFamily: 'Aptos', sans-serif;
@@ -94,6 +95,8 @@
     --sidebar-select-color: var(--selected);
     --invert-neutral: var(--primary);
     --disabled-control-bg: var(--bodyBG);
-    --btn-default-hover-bg: var(--btnDefault)
+    --btn-default-hover-bg: var(--btnDefault);
+    --control-bg: var(--paperBG);
+    --subtle-fg: var(--primary)
         /* ---------------- end ------------- */
 }
