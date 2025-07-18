@@ -75,10 +75,10 @@
     --weight-semibold: 600;
     --weight-bold: 700;
     --text-color: var(--textPrimary);
-    --input-height: 36px;
+    /* --input-height: 36px; */
     --border-radius-sm: 4px;
     --btn-primary: var(--primary);
-    --btn-height: 36px;
+    /* --btn-height: 36px; */
     --bg-color: var(--bodyBG);
     --fg-color: var(--paperBG);
     --border-color: var(--inputBorder);
