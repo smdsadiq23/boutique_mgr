@@ -208,3 +208,11 @@ span.section-title {
 .btn-file-upload :hover {
     background: transparent;
 }
+
+.widget.quick-list-widget-box {
+    border: 1px solid var(--inputBorder);
+}
+
+.widget.links-widget-box {
+    border: 1px solid var(--inputBorder);
+}
