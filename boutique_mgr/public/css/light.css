@@ -1,0 +1,87 @@
+:root {
+    /* colors */
+    --primary: #96BE37;
+    --primary-disable: #B2D875;
+    --primary-light: #CCE5A3;
+    --secondary: #90949B;
+    --info: #1CC3E6;
+    --success: #5ECD79;
+    --warning: #FFCA41;
+    --dangerCogX: #FF4E51;
+    --light: #F8F7FA;
+    --dark: #2F2B3D;
+    --bodyBG: #F8F7FA;
+    --paperBG: #ffffff;
+    --tableHeadBG: #ffffff;
+    --chatBG: #F3F2F5;
+    --trackBG: #F1F0F2;
+    --grayLight: #FAFAFA;
+    --outLineBorder: #CDCCD0;
+    --hoverBG: #F3F2F3;
+    --textPrimary: #444050;
+    --textSecond: #6D6B77;
+    --selected: #EEEEEF;
+    --devider: #E6E6E8;
+    --inputBorder: #D1D0D4;
+    --inputBorderActive: #D1D0D4;
+    --secondary-light: #999CA6;
+    --navy-blue: #1E2A4F;
+    --dark-navy-blue: #18213C;
+    --white: #ffffff;
+    --black: #000000;
+    --tealBlue: #3B9BAE;
+    --orange: #FE863B;
+    --pink: #FE3B87;
+    --inputBg: #ffffff;
+    --tableHead: #B2D875;
+    --tableRowBorder: #B2D875;
+    /* --iconBG: #ffffff;
+    --iconColor: #444050; */
+    --popupBG: rgba(0, 0, 0, 0.75);
+    --btnDefault: #ffffff;
+    --primaryText: #96BE37;
+    --rowSelected: #1e2a4f;
+
+
+    /* font*/
+    --fontFamily: 'Aptos', sans-serif;
+    --headingsFontWeight: 500;
+    --fontWeight-400: 400;
+    --fontWeight-500: 500;
+    --fontWeight-600: 600;
+
+    --box-shadow-M: 0 4px 24px rgba(0, 0, 0, .08);
+    --box-shadow-db: 0 3px 12px rgba(47, 43, 61, 0.14), 0 0 transparent, 0 0 transparent;
+    --br-5: 5px;
+    --br-10: 10px;
+    --br-15: 15px;
+
+
+    /*------------ overwrite frappe variables ----------*/
+    --text-sm: 14px;
+    --weight-regular: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --text-color: var(--textPrimary);
+    --input-height: 36px;
+    --border-radius-sm: 4px;
+    --btn-primary: var(--primary);
+    --btn-height: 36px;
+    --bg-color: var(--bodyBG);
+    --fg-color: var(--paperBG);
+    --border-color: var(--inputBorder);
+    --card-bg: var(--paperBG);
+    --danger: var(--dangerCogX);
+    --border-radius-md: 10px;
+    --table-border-color: var(--inputBorder);
+    --checkbox-size: 18px;
+    --text-muted: var(--textSecond);
+    /* --icon-stroke: var(--iconColor);
+    --icon-fill: var(--iconBG); */
+    --modal-bg: var(--bodyBG);
+    --sidebar-select-color: var(--selected);
+    --invert-neutral: var(--primary);
+    --disabled-control-bg: var(--bodyBG);
+    --btn-default-hover-bg: var(--btnDefault)
+        /* ---------------- end ------------- */
+}
