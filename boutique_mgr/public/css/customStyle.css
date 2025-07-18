@@ -36,6 +36,10 @@ input[type=checkbox]:focus {
     background: var(--inputBg);
 }
 
+.awesomplete .input-with-feedback {
+    background-color: var(--inputBg);
+}
+
 .form-control {
     border: 1px solid var(--inputBorder);
     border-radius: var(--border-radius-sm);
@@ -215,4 +219,20 @@ span.section-title {
 
 .widget.links-widget-box {
     border: 1px solid var(--inputBorder);
+}
+
+.selected {
+    background-color: var(--primary) !important;
+}
+
+.selected .sidebar-item-label {
+    color: var(--selectedColor) !important;
+}
+
+.selected .sidebar-item-label {
+    color: var(--selectedColor) !important;
+}
+
+.selected .icon {
+    stroke: var(--selectedColor) !important;
 }
