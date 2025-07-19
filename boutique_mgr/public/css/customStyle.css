@@ -95,6 +95,14 @@ a.btn.btn-default.btn-sm.list-sidebar-button {
     background-color: var(--btnSecondaryBg) !important;
 }
 
+.btn-primary {
+    color: var(--btncolor) !important;
+}
+
+.btn-danger {
+    color: var(--btncolor) !important;
+}
+
 .form-page {
     /* box-shadow: var(--box-shadow-db) !important; */
 }
