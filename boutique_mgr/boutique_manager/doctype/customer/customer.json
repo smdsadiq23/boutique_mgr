@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:customer_name",
+ "autoname": "format:{customer_name}-{phone_number}",
  "creation": "2025-07-08 20:02:46.137356",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -19,8 +19,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Customer Name",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 1
   },
   {
    "allow_in_quick_entry": 1,
@@ -55,11 +54,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-15 14:31:54.256881",
+ "modified": "2025-07-21 10:32:17.168519",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Customer",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
