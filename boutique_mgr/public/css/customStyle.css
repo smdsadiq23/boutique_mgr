@@ -89,6 +89,9 @@ a.btn.btn-default.btn-sm.list-sidebar-button {
     background-color: var(--btnDefault);
     border: 1px solid var(--inputBorder);
     /* box-shadow: var(--box-shadow-db); */
+    display: inline-flex;
+    align-items: center;
+
 }
 
 .btn-secondary {
@@ -123,6 +126,10 @@ a.btn.btn-default.btn-sm.list-sidebar-button {
 
 .grid-row>.row .col {
     border-right: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: start;
+    height: auto;
 }
 
 .grid-body .data-row {
@@ -243,4 +250,40 @@ span.section-title {
 
 .selected .icon {
     stroke: var(--selectedColor) !important;
+}
+
+.widget.shortcut-widget-box {
+    border: 1px solid var(--inputBorder);
+}
+
+.col[data-fieldtype="Attach Image"] .static-area {
+    display: none !important;
+}
+
+.col[data-fieldtype="Attach Image"] .ellipsis {
+    display: none !important;
+}
+
+.col[data-fieldtype="Attach Image"] div.field-area {
+    display: inline-flex;
+}
+
+.col[data-fieldtype="Attach Image"] a.image-thumb img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-left: 0px !important;
+    margin: 5px 0px !important;
+    border: none !important;
+}
+
+.col[data-fieldtype="Attach Image"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row-reverse;
+}
+
+#freeze {
+    background-color: var(--black)
 }
