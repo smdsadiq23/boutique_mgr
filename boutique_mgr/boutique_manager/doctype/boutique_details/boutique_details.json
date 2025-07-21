@@ -31,7 +31,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Manager",
-   "link_filters": "[[\"User\",\"role_profile\",\"=\",\"Boutique Manager\"]]",
+   "link_filters": "[[\"User\",\"role_profile_name\",\"=\",\"Boutique Manager\"]]",
    "options": "User",
    "reqd": 1
   },
@@ -52,7 +52,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-18 22:29:07.049089",
+ "modified": "2025-07-20 22:42:56.278946",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Details",

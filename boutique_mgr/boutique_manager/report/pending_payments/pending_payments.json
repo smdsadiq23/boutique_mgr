@@ -1,0 +1,38 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2025-07-20 15:34:57.260404",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "json": "{}",
+ "letterhead": null,
+ "modified": "2025-07-21 09:19:57.338706",
+ "modified_by": "Administrator",
+ "module": "Boutique Manager",
+ "name": "Pending Payments",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Boutique Order",
+ "report_name": "Pending Payments",
+ "report_type": "Report Builder",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Boutique Admin"
+  },
+  {
+   "role": "Boutique Owner"
+  },
+  {
+   "role": "Boutique Manager"
+  }
+ ],
+ "timeout": 0
+}

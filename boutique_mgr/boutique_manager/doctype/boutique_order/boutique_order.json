@@ -7,11 +7,13 @@
  "engine": "InnoDB",
  "field_order": [
   "customer",
-  "order_number",
   "boutique",
   "order_date",
+  "column_break_pnwa",
+  "order_number",
   "delivery_date",
   "status",
+  "section_break_ofjl",
   "order_items",
   "total_amount",
   "payments",
@@ -53,6 +55,7 @@
    "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "total_amount",
    "fieldtype": "Currency",
    "label": "Total Amount",
@@ -65,6 +68,7 @@
    "options": "Boutique Payment"
   },
   {
+   "default": "0",
    "fieldname": "pending_amount",
    "fieldtype": "Currency",
    "in_filter": 1,
@@ -97,13 +101,21 @@
    "label": "Order Number",
    "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "column_break_pnwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_ofjl",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_calendar_and_gantt": 1,
  "links": [],
- "modified": "2025-07-15 23:35:09.578287",
+ "modified": "2025-07-20 23:06:31.160954",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Order",

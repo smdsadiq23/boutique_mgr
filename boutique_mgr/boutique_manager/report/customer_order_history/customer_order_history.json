@@ -1,0 +1,32 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2025-07-10 16:03:32.048116",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 4,
+ "is_standard": "Yes",
+ "json": "{\"filters\":[[\"Boutique Order\",\"customer\",\"=\",\"sadananad\"]],\"fields\":[[\"name\",\"Boutique Order\"],[\"docstatus\",\"Boutique Order\"],[\"customer\",\"Boutique Order\"],[\"status\",\"Boutique Order\"],[\"delivery_date\",\"Boutique Order\"],[\"total_amount\",\"Boutique Order\"],[\"pending_amount\",\"Boutique Order\"],[\"garment_type\",\"Order Item\"],[\"quantity\",\"Order Item\"],[\"price_per_quantity\",\"Order Item\"]],\"order_by\":\"`tabBoutique Order`.creation desc\",\"add_totals_row\":true,\"page_length\":20,\"column_widths\":{\"name\":120,\"customer\":120,\"status\":120,\"delivery_date\":120,\"total_amount\":120,\"pending_amount\":120,\"Order Item:garment_type\":120,\"Order Item:quantity\":120,\"Order Item:price_per_quantity\":120},\"group_by\":null}",
+ "letterhead": null,
+ "modified": "2025-07-21 09:20:22.805720",
+ "modified_by": "Administrator",
+ "module": "Boutique Manager",
+ "name": "Customer Order History",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Boutique Order",
+ "report_name": "Customer Order History",
+ "report_type": "Report Builder",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Boutique Manager"
+  }
+ ],
+ "timeout": 0
+}

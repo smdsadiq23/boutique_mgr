@@ -1,0 +1,101 @@
+{
+ "app": "boutique_mgr",
+ "charts": [],
+ "content": "[{\"id\":\"Cn5AnLpBlp\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Boutique Details\",\"col\":6}},{\"id\":\"bHG6mRtRZ4\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":6}},{\"id\":\"7eqKcumQKm\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pending Payments\",\"col\":6}}]",
+ "creation": "2025-07-14 12:49:01.814883",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "home",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Boutique Owner Dashboard",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quick Links",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Boutique Details",
+   "link_count": 0,
+   "link_to": "Boutique Details",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Boutique Order",
+   "link_count": 0,
+   "link_to": "Boutique Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Garment Type",
+   "link_count": 0,
+   "link_to": "Garment Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2025-07-20 12:53:36.757213",
+ "modified_by": "Administrator",
+ "module": "Boutique Manager",
+ "name": "Boutique Owner Dashboard",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [
+  {
+   "document_type": "Boutique Details",
+   "label": "Boutique Details",
+   "quick_list_filter": "[]"
+  }
+ ],
+ "roles": [
+  {
+   "role": "Boutique Owner"
+  }
+ ],
+ "sequence_id": 24.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Pending Payments",
+   "link_to": "Pending Paymets",
+   "report_ref_doctype": "Boutique Order",
+   "type": "Report"
+  }
+ ],
+ "title": "Boutique Owner Dashboard",
+ "type": "Workspace"
+}

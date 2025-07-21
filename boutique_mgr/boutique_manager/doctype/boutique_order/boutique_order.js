@@ -198,19 +198,6 @@ frappe.ui.form.on('Order Item', {
   form_render(frm, cdt, cdn) {
     let row = locals[cdt][cdn];
 
-    // ---- Custom Add Measurements button in grid ----
-    setTimeout(() => {
-      const grid = frm.fields_dict.order_items.grid;
-      const grid_row = grid.get_row(cdn);
-      if (grid_row) {
-        grid_row.clear_custom_buttons();
-        grid_row.add_custom_button(__('Add Measurements'), () => {
-          grid_row.toggle_view(true);
-        });
-        $(grid_row.row).find('.grid-row-edit').hide();
-      }
-    }, 80);
-
     // ---- IMAGE PREVIEW INSIDE DIALOG ----
     let dialog = frm.fields_dict.order_items.grid.open_grid_row;
     if (dialog) {
