@@ -10,7 +10,7 @@ function handle_boutique_visibility(frm) {
           ? { owner: frappe.session.user }
           : {}
     },
-    callback: function(r) {
+    callback: function (r) {
       let records = r.message || [];
       if (frappe.user_roles.includes("Boutique Manager")) {
         if (records.length === 1) {
@@ -45,7 +45,7 @@ function show_image_previews(frm) {
     const $row = $(grid.wrapper)
       .find(`.grid-row[data-idx="${idx + 1}"] .col[data-fieldname="design_image"]`);
     $row.find('.image-thumb').remove();
-    if (item.design_image) {
+    if (item?.design_image) {
       let image_url = item.design_image;
       if (!/^https?:\/\//.test(image_url) && !image_url.startsWith('/files/')) {
         image_url = '/files/' + image_url;
@@ -85,7 +85,7 @@ function show_dialog_image_preview(dialog, design_image) {
 
 frappe.ui.form.on('Boutique Order', {
   setup(frm) {
-    frm.calculate_totals = function() {
+    frm.calculate_totals = function () {
       let total = 0;
       (frm.doc.order_items || []).forEach(item => total += item.total_amount || 0);
       frm.set_value('total_amount', total);
@@ -220,8 +220,8 @@ frappe.ui.form.on('Order Item', {
       let dropdownHtml = `<select class="form-control" id="prev-order-select" style="width:65%;display:inline-block;margin-right:8px;">
         <option value="">Select Previous Order</option>
         ${previousOrders.map(o =>
-          `<option value="${o.order_name}">${frappe.utils.escape_html(o.display)}</option>`
-        ).join('')}
+        `<option value="${o.order_name}">${frappe.utils.escape_html(o.display)}</option>`
+      ).join('')}
       </select>
       <button type="button" class="btn btn-xs btn-secondary" id="copy-prev-measurements" ${selectedOrder ? "" : "disabled"}>
         Copy
@@ -258,13 +258,13 @@ frappe.ui.form.on('Order Item', {
     }
 
     function attachHandlers() {
-      $(wrapper).on('input', '.measurement-value-input', function() {
+      $(wrapper).on('input', '.measurement-value-input', function () {
         let idx = parseInt($(this).attr('data-idx'));
         measurements[idx].value = $(this).val();
         saveMeasurements();
       });
 
-      $(wrapper).on('click', '.remove-measurement', function() {
+      $(wrapper).on('click', '.remove-measurement', function () {
         let idx = parseInt($(this).attr('data-idx'));
         measurements.splice(idx, 1);
         saveMeasurements();
@@ -272,12 +272,12 @@ frappe.ui.form.on('Order Item', {
         attachHandlers();
       });
 
-      $(wrapper).on('change', '#prev-order-select', function() {
+      $(wrapper).on('change', '#prev-order-select', function () {
         selectedOrder = $(this).val();
         $('#copy-prev-measurements', wrapper).prop('disabled', !selectedOrder);
       });
 
-      $(wrapper).on('click', '#copy-prev-measurements', function() {
+      $(wrapper).on('click', '#copy-prev-measurements', function () {
         if (!selectedOrder) return;
         const customer = frm.doc.customer;
         const row_garment_type = row.garment_type;
@@ -292,14 +292,14 @@ frappe.ui.form.on('Order Item', {
             garment_type: row_garment_type,
             order_name: selectedOrder
           },
-          callback: function(r) {
+          callback: function (r) {
             if (r.message && r.message !== "[]") {
               try {
                 measurements = JSON.parse(r.message);
                 saveMeasurements();
                 renderTable();
                 attachHandlers();
-                frappe.show_alert({message:"Copied from selected previous order!", indicator:'green'});
+                frappe.show_alert({ message: "Copied from selected previous order!", indicator: 'green' });
               } catch (e) {
                 frappe.msgprint("Failed to parse measurements from selected order.");
               }
@@ -330,7 +330,7 @@ frappe.ui.form.on('Order Item', {
           customer: customer,
           garment_type: row_garment_type
         },
-        callback: function(r) {
+        callback: function (r) {
           previousOrders = Array.isArray(r.message) ? r.message : [];
           renderTable();
           attachHandlers();
