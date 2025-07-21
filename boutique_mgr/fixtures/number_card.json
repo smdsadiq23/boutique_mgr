@@ -1,0 +1,29 @@
+[
+ {
+  "aggregate_function_based_on": null,
+  "background_color": null,
+  "color": null,
+  "currency": "",
+  "docstatus": 0,
+  "doctype": "Number Card",
+  "document_type": null,
+  "dynamic_filters_json": null,
+  "filters_config": null,
+  "filters_json": "{\"period\":\"Monthly\"}",
+  "function": "Count",
+  "is_public": 0,
+  "is_standard": 0,
+  "label": "Orders Count",
+  "method": null,
+  "modified": "2025-07-10 17:08:00.922135",
+  "module": null,
+  "name": "Orders Count",
+  "parent_document_type": null,
+  "report_field": "number_of_orders",
+  "report_function": "Sum",
+  "report_name": "Sales Trend",
+  "show_percentage_stats": 1,
+  "stats_time_interval": "Daily",
+  "type": "Report"
+ }
+]

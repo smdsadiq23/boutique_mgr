@@ -1,0 +1,13 @@
+[
+ {
+  "all_day": 0,
+  "docstatus": 0,
+  "doctype": "Calendar View",
+  "end_date_field": "delivery_date",
+  "modified": "2025-07-11 11:11:58.407225",
+  "name": "Boutique",
+  "reference_doctype": "Boutique Order",
+  "start_date_field": "delivery_date",
+  "subject_field": "customer"
+ }
+]

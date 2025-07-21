@@ -241,3 +241,4 @@ app_include_js = "/assets/boutique_mgr/js/theme_toggle.js"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures = ["Kanban Board", "Calendar View", "Report", "Workspace", "Dashboard Chart", "Dashboard", "Number Card"]

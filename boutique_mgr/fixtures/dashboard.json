@@ -1,0 +1,30 @@
+[
+ {
+  "cards": [
+   {
+    "card": "Orders Count",
+    "parent": "Boutique",
+    "parentfield": "cards",
+    "parenttype": "Dashboard"
+   }
+  ],
+  "chart_options": null,
+  "charts": [
+   {
+    "chart": "Pending Payment",
+    "parent": "Boutique",
+    "parentfield": "charts",
+    "parenttype": "Dashboard",
+    "width": "Half"
+   }
+  ],
+  "dashboard_name": "Boutique",
+  "docstatus": 0,
+  "doctype": "Dashboard",
+  "is_default": 0,
+  "is_standard": 0,
+  "modified": "2025-07-10 17:36:39.009195",
+  "module": null,
+  "name": "Boutique"
+ }
+]

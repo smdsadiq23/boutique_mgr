@@ -1,0 +1,71 @@
+[
+ {
+  "columns": [
+   {
+    "column_name": "Draft",
+    "indicator": "Orange",
+    "order": "[]",
+    "parent": "Boutique Order",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Design",
+    "indicator": "Red",
+    "order": "[]",
+    "parent": "Boutique Order",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Stitching",
+    "indicator": "Orange",
+    "order": "[]",
+    "parent": "Boutique Order",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Quality Check",
+    "indicator": "Pink",
+    "order": "[]",
+    "parent": "Boutique Order",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Completed",
+    "indicator": "Cyan",
+    "order": "[]",
+    "parent": "Boutique Order",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Delivered",
+    "indicator": "Green",
+    "order": "[]",
+    "parent": "Boutique Order",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Kanban Board",
+  "field_name": "status",
+  "fields": "[\"customer\", \"delivery_date\", \"pending_amount\", \"status\", \"creation\", \"owner\"]",
+  "filters": "[]",
+  "kanban_board_name": "Boutique Order",
+  "modified": "2025-07-21 17:16:59.384508",
+  "name": "Boutique Order",
+  "private": 0,
+  "reference_doctype": "Boutique Order",
+  "show_labels": 1
+ }
+]
