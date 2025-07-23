@@ -60,7 +60,6 @@
   "doctype": "Kanban Board",
   "field_name": "status",
   "fields": "[\"customer\", \"delivery_date\", \"pending_amount\", \"status\", \"creation\", \"owner\"]",
-  "filters": "[]",
   "kanban_board_name": "Boutique Order",
   "modified": "2025-07-21 17:16:59.384508",
   "name": "Boutique Order",
