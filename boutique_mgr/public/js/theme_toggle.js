@@ -10,29 +10,29 @@ function loadTheme(theme) {
 }
 
 function createThemeToggleButton() {
-    const currentTheme = "light" || localStorage.getItem("appTheme") || "light";
+    const currentTheme = localStorage.getItem("appTheme") || "light";
     loadTheme(currentTheme);
 
-    // const $toolbar = $('.navbar-nav');
-    // if ($toolbar.find('#theme-toggle').length) return;
+    const $toolbar = $('.navbar-nav');
+    if ($toolbar.find('#theme-toggle').length) return;
 
-    // const btn = $(`
-    //     <li id="theme-toggle" class="dropdown">
-    //         <a class="dropdown-toggle no-ul" title="Toggle Theme" role="button" style="cursor:pointer">
-    //             ${currentTheme === "light" ? "🌙" : "☀️"}
-    //         </a>
-    //     </li>
-    // `);
+    const btn = $(`
+        <li id="theme-toggle" class="dropdown">
+            <a class="dropdown-toggle no-ul" title="Toggle Theme" role="button" style="cursor:pointer">
+                ${currentTheme === "light" ? "🌙" : "☀️"}
+            </a>
+        </li>
+    `);
 
-    // btn.on('click', function () {
-    //     const current = localStorage.getItem("appTheme") || "light";
-    //     const next = current === "light" ? "dark" : "light";
-    //     localStorage.setItem("appTheme", next);
-    //     loadTheme(next);
-    //     $(this).find('a').html(next === "light" ? "🌙" : "☀️");
-    // });
+    btn.on('click', function () {
+        const current = localStorage.getItem("appTheme") || "light";
+        const next = current === "light" ? "dark" : "light";
+        localStorage.setItem("appTheme", next);
+        loadTheme(next);
+        $(this).find('a').html(next === "light" ? "🌙" : "☀️");
+    });
 
-    // $toolbar.prepend(btn);
+    $toolbar.prepend(btn);
 }
 
 // Wait for toolbar to be available in Frappe Desk

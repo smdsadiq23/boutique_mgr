@@ -47,6 +47,13 @@
     --checkBoxBg: #296082;
     --selectedColor: #ffffff;
     --btncolor: #ffffff;
+    --chartLabel: #bdbdbd;
+    --inputFocus: #1e2a4f;
+    --dropDownHover: #96be37;
+    --indicatorBg: #96be37;
+    --indicatortext: #fff;
+    --formInBg: #18213C;
+    --formSectionBg: var(--paperBG);
 
 
     --bgPopup: rgb(0 0 0 / 55%);
@@ -99,6 +106,10 @@
     --disabled-control-bg: var(--bodyBG);
     --btn-default-hover-bg: var(--btnDefault);
     --control-bg: var(--paperBG);
-    --subtle-fg: var(--primary)
-        /* ---------------- end ------------- */
+    --subtle-fg: var(--primary);
+    --btn-default-bg: var(--btnDefault);
+    --charts-label-color: var(--chartLabel);
+    --neutral: var(--bodyBG);
+    --popover-bg: var(--paperBG);
+    /* ---------------- end ------------- */
 }

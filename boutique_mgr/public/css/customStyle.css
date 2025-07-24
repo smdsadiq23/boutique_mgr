@@ -53,8 +53,25 @@ input[type=checkbox]:focus {
 }
 
 .form-control:focus {
-    box-shadow: none;
+    box-shadow: none !important;
     border: 1px solid var(--inputBorderActive) !important;
+    background-color: var(--inputFocus) !important;
+    border-radius: var(--border-radius-sm);
+}
+
+input[type=checkbox]:disabled {
+    opacity: 0.7;
+}
+
+/* .grid-body .editable-row .form-control,
+.grid-body .editable-row .ql-editor {
+    border: 1px solid var(--inputBorder);
+    border-radius: var(--border-radius-sm);
+} */
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--dropDownHover);
 }
 
 .control-label {
@@ -70,6 +87,15 @@ input[type=checkbox]:focus {
     justify-content: center !important; */
     white-space: nowrap !important;
     transition: 0.3s;
+}
+
+.btn-primary-light {
+    background-color: var(--btnDefault);
+}
+
+.btn-primary-light:hover {
+    background-color: var(--btnDefault);
+    border-color: var(--inputBorder);
 }
 
 a.btn.btn-default.btn-sm.list-sidebar-button {
@@ -285,5 +311,69 @@ span.section-title {
 }
 
 #freeze {
-    background-color: var(--black)
+    background-color: var(--black);
+}
+
+.grid-body .editable-row input[data-fieldtype=Int],
+.grid-body .editable-row input[data-fieldtype=Float],
+.grid-body .editable-row input[data-fieldtype=Currency] {
+    text-align: left;
+}
+
+.skeleton-card {
+    background-color: var(--bodyBG) !important;
+    border: none !important;
+}
+
+.indicator-pill.gray,
+.indicator-pill-right.gray,
+.indicator-pill-round.gray {
+    background-color: var(--indicatorBg);
+    color: var(--indicatortext);
+}
+
+.attached-file {
+    background: var(--bodyBG);
+}
+
+.navbar .navbar-nav .nav-link {
+    color: var(--textPrimary);
+}
+
+.btn.btn-file-upload:hover {
+    background-image: none;
+}
+
+.datepicker--cell.-selected-,
+.datepicker--cell.-current-.-selected- {
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+}
+
+.datepicker--button:hover {
+    background-color: var(--primary-disable) !important;
+    color: var(--white) !important;
+}
+
+.datepicker--cell:hover {
+    background-color: var(--primary-disable) !important;
+    color: var(--white) !important;
+}
+
+.datepicker--nav-title:hover {
+    background-color: var(--primary-disable) !important;
+    color: var(--white) !important;
+}
+
+.form-in-grid {
+    background-color: var(--formInBg);
+}
+
+.form-section {
+    background-color: var(--formSectionBg) !important;
+}
+
+.popover {
+    background-color: var(--popover-bg);
+    box-shadow: var(--box-shadow-db);
 }
