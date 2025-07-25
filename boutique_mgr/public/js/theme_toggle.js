@@ -10,29 +10,41 @@ function loadTheme(theme) {
 }
 
 function createThemeToggleButton() {
-    const currentTheme = "light" || localStorage.getItem("appTheme") || "light";
+    const currentTheme = localStorage.getItem("appTheme") || "light";
     loadTheme(currentTheme);
 
-    // const $toolbar = $('.navbar-nav');
-    // if ($toolbar.find('#theme-toggle').length) return;
+    // Select the 2nd .navbar-nav (0-based index)
+    const $toolbar = $('.navbar-nav').eq(1);
 
-    // const btn = $(`
-    //     <li id="theme-toggle" class="dropdown">
-    //         <a class="dropdown-toggle no-ul" title="Toggle Theme" role="button" style="cursor:pointer">
-    //             ${currentTheme === "light" ? "🌙" : "☀️"}
-    //         </a>
-    //     </li>
-    // `);
+    // If it doesn't exist, wait and try again
+    if (!$toolbar.length) {
+        console.warn("Second navbar not found, retrying...");
+        setTimeout(createThemeToggleButton, 200);
+        return;
+    }
 
-    // btn.on('click', function () {
-    //     const current = localStorage.getItem("appTheme") || "light";
-    //     const next = current === "light" ? "dark" : "light";
-    //     localStorage.setItem("appTheme", next);
-    //     loadTheme(next);
-    //     $(this).find('a').html(next === "light" ? "🌙" : "☀️");
-    // });
+    // Prevent duplicate toggle button
+    if ($toolbar.find('#theme-toggle').length > 0) {
+        return;
+    }
 
-    // $toolbar.prepend(btn);
+    const btn = $(`
+        <li id="theme-toggle" class="dropdown">
+            <a class="dropdown-toggle no-ul" title="Toggle Theme" role="button" style="cursor:pointer">
+                ${currentTheme === "light" ? "🌙" : "☀️"}
+            </a>
+        </li>
+    `);
+
+    btn.on('click', function () {
+        const current = localStorage.getItem("appTheme") || "light";
+        const next = current === "light" ? "dark" : "light";
+        localStorage.setItem("appTheme", next);
+        loadTheme(next);
+        $(this).find('a').html(next === "light" ? "🌙" : "☀️");
+    });
+
+    $toolbar.prepend(btn);
 }
 
 // Wait for toolbar to be available in Frappe Desk

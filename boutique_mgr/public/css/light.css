@@ -45,6 +45,14 @@
     --btnSecondaryBg: #d9d9d9;
     --selectedColor: #ffffff;
     --btncolor: #ffffff;
+    --chartLabel: #6D6B77;
+    --inputFocus: #F8F7FA;
+    --dropDownHover: #b2d875;
+    --indicatorBg: #96be37;
+    --indicatortext: #121212;
+    --formInBg: #F8F7FA;
+    --formSectionBg: var(--paperBG);
+
 
     /* font*/
     --fontFamily: 'Aptos', sans-serif;
@@ -86,6 +94,8 @@
     --sidebar-select-color: var(--selected);
     --invert-neutral: var(--primary);
     --disabled-control-bg: var(--bodyBG);
-    --btn-default-hover-bg: var(--btnDefault)
-        /* ---------------- end ------------- */
+    --btn-default-hover-bg: var(--btnDefault);
+    --charts-label-color: var(--chartLabel);
+    --popover-bg: var(--light);
+    /* ---------------- end ------------- */
 }
