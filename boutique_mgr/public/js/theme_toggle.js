@@ -13,8 +13,20 @@ function createThemeToggleButton() {
     const currentTheme = localStorage.getItem("appTheme") || "light";
     loadTheme(currentTheme);
 
-    const $toolbar = $('.navbar-nav');
-    if ($toolbar.find('#theme-toggle').length) return;
+    // Select the 2nd .navbar-nav (0-based index)
+    const $toolbar = $('.navbar-nav').eq(1);
+
+    // If it doesn't exist, wait and try again
+    if (!$toolbar.length) {
+        console.warn("Second navbar not found, retrying...");
+        setTimeout(createThemeToggleButton, 200);
+        return;
+    }
+
+    // Prevent duplicate toggle button
+    if ($toolbar.find('#theme-toggle').length > 0) {
+        return;
+    }
 
     const btn = $(`
         <li id="theme-toggle" class="dropdown">
