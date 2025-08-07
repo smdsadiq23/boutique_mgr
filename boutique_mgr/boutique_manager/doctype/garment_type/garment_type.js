@@ -4,7 +4,7 @@ frappe.ui.form.on('Garment Type', {
       method: "frappe.client.get_value",
       args: {
         doctype: "Boutique Details",
-        filters: { "manager": frappe.session.user },
+        filters: { "owner": frappe.session.user },
         fieldname: ["name"]
       },
       callback: function(r) {
