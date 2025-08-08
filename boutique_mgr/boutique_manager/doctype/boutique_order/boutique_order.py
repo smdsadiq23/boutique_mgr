@@ -104,7 +104,7 @@ class BoutiqueOrder(Document):
             frappe.log_error(f"WhatsApp message failed: {str(e)}", "Boutique Order WhatsApp Error")
 
     def send_email_to_admin(self):
-        admin_email = "vishal377@gmail.com"
+        admin_email = "vishnubalannellipura@gmail.com"
         subject = f"{self.boutique} - #{self.order_number}"
 
         items_html = ""

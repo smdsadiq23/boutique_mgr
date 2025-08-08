@@ -6,10 +6,10 @@ frappe.ui.form.on('Boutique Details', {
         method: "frappe.client.get_list",
         args: {
           doctype: "Boutique Owner",
-          filters: { user: frappe.session.user },
+          filters: { email: frappe.session.user },
           fields: ["name"]
         },
-        callback: function(r) {
+        callback: function (r) {
           if (r.message && r.message.length === 1) {
             frm.set_value('owner_name', r.message[0].name);
             frm.set_df_property('owner_name', 'read_only', 1);
@@ -25,23 +25,26 @@ frappe.ui.form.on('Boutique Details', {
       frm.set_df_property('owner_name', 'hidden', 0);
     }
 
-  frm.set_query("manager", function() {
-      return {
-        query: "boutique_mgr.boutique_manager.doctype.boutique_details.boutique_details.get_boutique_managers",
-        filters: {
-          owner_name: frm.doc.owner_name || ""
-        }
-      };
+    // Manager query (only one definition is enough)
+    frm.set_query("manager", function () {
+      if (frm.doc.owner_name) {
+        return {
+          query: "boutique_mgr.boutique_manager.doctype.boutique_details.boutique_details.get_boutique_managers",
+          filters: { owner_name: frm.doc.owner_name }
+        };
+      }
     });
   },
+
   owner_name(frm) {
-    frm.set_query("manager", function() {
-      return {
-        query: "boutique_mgr.boutique_manager.doctype.boutique_details.boutique_details.get_boutique_managers",
-        filters: {
-          owner_name: frm.doc.owner_name || ""
-        }
-      };
+    // Refresh manager query if owner changes
+    frm.set_query("manager", function () {
+      if (frm.doc.owner_name) {
+        return {
+          query: "boutique_mgr.boutique_manager.doctype.boutique_details.boutique_details.get_boutique_managers",
+          filters: { owner_name: frm.doc.owner_name }
+        };
+      }
     });
   }
 });

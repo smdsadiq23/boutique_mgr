@@ -3,38 +3,60 @@ function handle_boutique_visibility(frm) {
     method: "frappe.client.get_list",
     args: {
       doctype: "Boutique Details",
-      fields: ["name"],
-      filters: frappe.user_roles.includes("Boutique Manager")
-        ? { manager: frappe.session.user }
-        : frappe.user_roles.includes("Boutique Owner")
-          ? { owner: frappe.session.user }
-          : {}
+      fields: ["name", "manager"],
     },
     callback: function (r) {
-      let records = r.message || [];
+      const boutique_records = r.message || [];
+
+      // If user is Boutique Manager
       if (frappe.user_roles.includes("Boutique Manager")) {
-        if (records.length === 1) {
-          frm.set_value('boutique', records[0].name);
-          frm.set_df_property('boutique', 'hidden', 1);
-        } else {
-          frm.set_df_property('boutique', 'hidden', 0);
-        }
+        frappe.call({
+          method: "frappe.client.get",
+          args: {
+            doctype: "User",
+            name: frappe.session.user
+          },
+          callback: function (user_res) {
+            const current_email = user_res.message.email;
+
+            frappe.call({
+              method: "frappe.client.get_list",
+              args: {
+                doctype: "Boutique  Manager",
+                fields: ["name", "email"],
+                filters: { email: current_email }
+              },
+              callback: function (mgr_res) {
+                const manager_list = mgr_res.message || [];
+
+                if (manager_list.length > 0) {
+                  const manager_name = manager_list[0].name;
+
+                  // Find boutique assigned to this manager
+                  const boutique = boutique_records.find(b => b.manager === manager_name);
+
+                  if (boutique) {
+                    frm.set_value("boutique", boutique.name);
+                    frm.set_df_property("boutique", "hidden", 1); // hide field for manager
+                    frm.set_df_property("boutique", "read_only", 1);
+                  }
+                }
+              }
+            });
+          }
+        });
       }
-      else if (frappe.user_roles.includes("Boutique Owner")) {
-        if (records.length === 1) {
-          frm.set_value('boutique', records[0].name);
-          frm.set_df_property('boutique', 'hidden', 1);
-        } else if (records.length > 1) {
-          frm.set_df_property('boutique', 'hidden', 0);
-        } else {
-          frm.set_df_property('boutique', 'hidden', 0);
-        }
-      } else {
+
+      // For Boutique Owner or Admin
+      else {
         frm.set_df_property('boutique', 'hidden', 0);
+        frm.set_df_property('boutique', 'read_only', 0);
       }
     }
   });
 }
+
+
 
 // -- Show image preview in grid
 function show_image_previews(frm) {
@@ -61,15 +83,12 @@ function show_image_previews(frm) {
 
 // --- Show image preview inside child row dialog
 function show_dialog_image_preview(dialog, design_image) {
-  // Remove any previous preview
   $(dialog.wrapper).find('.image-thumb-dialog').remove();
-  // Only add if image exists
   if (design_image) {
     let image_url = design_image;
     if (!/^https?:\/\//.test(image_url) && !image_url.startsWith('/files/')) {
       image_url = '/files/' + image_url;
     }
-    // Find where to append (below Design Image field)
     let design_image_field = $(dialog.fields_dict.design_image.input_area || dialog.fields_dict.design_image.wrapper);
     if (design_image_field.length) {
       design_image_field.after(`
@@ -162,7 +181,6 @@ frappe.ui.form.on('Order Item', {
   design_image(frm, cdt, cdn) {
     setTimeout(() => {
       show_image_previews(frm);
-      // Show preview in dialog if open
       let grid = frm.fields_dict.order_items.grid;
       let dialog = grid && grid.open_grid_row;
       if (dialog && dialog.doc && dialog.doc.name === locals[cdt][cdn].name) {
@@ -197,14 +215,12 @@ frappe.ui.form.on('Order Item', {
 
   form_render(frm, cdt, cdn) {
     let row = locals[cdt][cdn];
-
-    // ---- IMAGE PREVIEW INSIDE DIALOG ----
     let dialog = frm.fields_dict.order_items.grid.open_grid_row;
+
     if (dialog) {
       show_dialog_image_preview(dialog, row.design_image);
     }
 
-    // ---- Measurements editor logic (unchanged) ----
     let wrapper = dialog.fields_dict.measurements.wrapper;
     $(wrapper).empty();
 

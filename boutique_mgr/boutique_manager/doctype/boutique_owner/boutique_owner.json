@@ -6,22 +6,12 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "user",
   "owner_name",
   "email",
   "phone",
   "boutique_limit"
  ],
  "fields": [
-  {
-   "fieldname": "user",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "User",
-   "link_filters": "[[\"User\",\"role_profile_name\",\"=\",\"Boutique Owner\"]]",
-   "options": "User",
-   "reqd": 1
-  },
   {
    "fieldname": "owner_name",
    "fieldtype": "Data",
@@ -33,12 +23,14 @@
   {
    "fieldname": "email",
    "fieldtype": "Data",
-   "label": "Email"
+   "label": "Email",
+   "reqd": 1
   },
   {
    "fieldname": "phone",
    "fieldtype": "Data",
-   "label": "Phone"
+   "label": "Phone",
+   "reqd": 1
   },
   {
    "default": "1",
@@ -52,7 +44,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-20 22:41:33.936109",
+ "modified": "2025-08-05 21:51:41.466991",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Owner",

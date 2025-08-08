@@ -8,8 +8,8 @@
  "field_order": [
   "owner_name",
   "botique_name",
-  "logo",
   "manager",
+  "logo",
   "more_info"
  ],
  "fields": [
@@ -27,15 +27,6 @@
    "label": "Logo"
   },
   {
-   "fieldname": "manager",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Manager",
-   "link_filters": "[[\"User\",\"role_profile_name\",\"=\",\"Boutique Manager\"]]",
-   "options": "User",
-   "reqd": 1
-  },
-  {
    "fieldname": "more_info",
    "fieldtype": "Small Text",
    "label": "More Info"
@@ -47,12 +38,19 @@
    "label": "Owner",
    "options": "Boutique Owner",
    "reqd": 1
+  },
+  {
+   "fieldname": "manager",
+   "fieldtype": "Link",
+   "label": "Manager",
+   "options": "Boutique  Manager",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-20 22:42:56.278946",
+ "modified": "2025-08-06 13:35:15.196898",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Details",

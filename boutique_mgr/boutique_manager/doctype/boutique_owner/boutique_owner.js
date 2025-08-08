@@ -1,12 +1,25 @@
 frappe.ui.form.on('Boutique Owner', {
-    // When user is selected
-    user: function (frm) {
-        if (frm.doc.user) {
-            frappe.db.get_doc('User', frm.doc.user).then(user => {
-                frm.set_value('email', user.email);
-                frm.set_value('owner_name', user.first_name);
-            });
+    // When email is entered, fetch user details if a User with this email exists
+    email: function (frm) {
+        const email = frm.doc.email;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // Only check if the email is valid
+        if (email && emailRegex.test(email)) {
+            frappe.db.get_value('User', { email: email }, ['first_name', 'phone'])
+                .then(r => {
+                    if (r && r.message && Object.keys(r.message).length) {
+                        // Populate if user exists
+                        frm.set_value('owner_name', r.message.first_name || '');
+                        frm.set_value('phone', r.message.phone || '');
+                    }
+                    // If no user found, do nothing (don't clear)
+                })
+                .catch(() => {
+                    // Do nothing if error occurs
+                });
         }
+        // ❌ No "else" → fields won't be cleared anymore
     },
 
     // Trigger validation only on submit
