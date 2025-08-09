@@ -9,6 +9,7 @@
   "manager_name",
   "email",
   "phone_number",
+  "created_by_owner",
   "id_proof"
  ],
  "fields": [
@@ -31,6 +32,13 @@
    "fieldtype": "Data",
    "label": "Phone Number",
    "reqd": 1
+  },
+  {
+   "fieldname": "created_by_owner",
+   "fieldtype": "Link",
+   "label": "Created By Owner",
+   "options": "Boutique Owner",
+   "read_only": 1
   },
   {
    "fieldname": "id_proof",
@@ -57,6 +65,30 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Boutique Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Boutique Admin",
    "share": 1,
    "write": 1
   }

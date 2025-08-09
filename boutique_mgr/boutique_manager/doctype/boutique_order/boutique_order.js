@@ -1,58 +1,121 @@
 function handle_boutique_visibility(frm) {
+  // Use new server method for better performance
   frappe.call({
-    method: "frappe.client.get_list",
-    args: {
-      doctype: "Boutique Details",
-      fields: ["name", "manager"],
-    },
+    method: "boutique_mgr.boutique_manager.doctype.boutique_order.boutique_order.get_user_boutique_info",
     callback: function (r) {
-      const boutique_records = r.message || [];
-
-      // If user is Boutique Manager
-      if (frappe.user_roles.includes("Boutique Manager")) {
-        frappe.call({
-          method: "frappe.client.get",
-          args: {
-            doctype: "User",
-            name: frappe.session.user
-          },
-          callback: function (user_res) {
-            const current_email = user_res.message.email;
-
-            frappe.call({
-              method: "frappe.client.get_list",
-              args: {
-                doctype: "Boutique  Manager",
-                fields: ["name", "email"],
-                filters: { email: current_email }
-              },
-              callback: function (mgr_res) {
-                const manager_list = mgr_res.message || [];
-
-                if (manager_list.length > 0) {
-                  const manager_name = manager_list[0].name;
-
-                  // Find boutique assigned to this manager
-                  const boutique = boutique_records.find(b => b.manager === manager_name);
-
-                  if (boutique) {
-                    frm.set_value("boutique", boutique.name);
-                    frm.set_df_property("boutique", "hidden", 1); // hide field for manager
-                    frm.set_df_property("boutique", "read_only", 1);
-                  }
-                }
-              }
-            });
-          }
-        });
-      }
-
-      // For Boutique Owner or Admin
-      else {
+      if (!r.message) return;
+      
+      const info = r.message;
+      
+      // Clear previous dashboard comments
+      frm.dashboard.clear_comment();
+      
+      if (info.role === "Boutique Manager") {
+        handle_manager_boutique(frm, info);
+      } else if (info.role === "Boutique Owner") {
+        handle_owner_boutique(frm, info);
+      } else {
+        // Admin/System Manager - full access
         frm.set_df_property('boutique', 'hidden', 0);
         frm.set_df_property('boutique', 'read_only', 0);
+        if (info.message) {
+          frm.dashboard.add_comment(info.message, 'green', true);
+        }
       }
     }
+  });
+}
+
+function handle_manager_boutique(frm, info) {
+  if (info.auto_assign && info.boutique_id) {
+    // Auto-assign boutique and hide field
+    frm.set_value("boutique", info.boutique_id);
+    frm.set_df_property("boutique", "hidden", 1);
+    frm.set_df_property("boutique", "read_only", 1);
+    
+    // Show success message
+    frm.dashboard.add_comment(
+      `🏢 ${info.message}`,
+      'blue', true
+    );
+  } else {
+    // Show error message
+    frappe.msgprint({
+      title: "Boutique Assignment Issue",
+      message: info.message,
+      indicator: "red"
+    });
+    
+    // Make field visible but readonly
+    frm.set_df_property("boutique", "hidden", 0);
+    frm.set_df_property("boutique", "read_only", 1);
+  }
+}
+
+function handle_owner_boutique(frm, info) {
+  if (info.auto_assign && info.boutique_id) {
+    // Owner with single boutique - auto-assign but keep visible
+    frm.set_value("boutique", info.boutique_id);
+    frm.set_df_property("boutique", "hidden", 0);
+    frm.set_df_property("boutique", "read_only", 1);
+    
+    frm.dashboard.add_comment(
+      `🏢 ${info.message}`,
+      'green', true
+    );
+  } else if (info.boutiques && info.boutiques.length > 1) {
+    // Owner with multiple boutiques - show dropdown
+    frm.set_df_property("boutique", "hidden", 0);
+    frm.set_df_property("boutique", "read_only", 0);
+    
+    // Set custom query to show only owner's boutiques
+    frm.set_query("boutique", function() {
+      return {
+        filters: [
+          ["Boutique Details", "name", "in", info.boutiques.map(b => b.name)]
+        ]
+      };
+    });
+
+    frm.dashboard.add_comment(
+      `🏪 ${info.message}`,
+      'blue', true
+    );
+  } else {
+    // No boutiques found
+    frappe.msgprint({
+      title: "No Boutiques Available",
+      message: info.message,
+      indicator: "orange"
+    });
+    
+    frm.set_df_property("boutique", "hidden", 0);
+    frm.set_df_property("boutique", "read_only", 1);
+  }
+}
+
+function validate_boutique_permission(frm) {
+  // Client-side validation to ensure user can access selected boutique
+  return new Promise((resolve) => {
+    frappe.call({
+      method: "boutique_mgr.boutique_manager.doctype.boutique_order.boutique_order.validate_user_boutique_access",
+      args: {
+        boutique_id: frm.doc.boutique
+      },
+      callback: function (r) {
+        if (r.message && r.message.valid) {
+          resolve(true);
+        } else {
+          frappe.msgprint({
+            title: "Access Denied",
+            message: r.message ? r.message.message : "You don't have permission to create orders for this boutique.",
+            indicator: "red"
+          });
+          frappe.validated = false;
+          resolve(false);
+        }
+      }
+    });
   });
 }
 
@@ -132,6 +195,12 @@ frappe.ui.form.on('Boutique Order', {
   payments_remove(frm) { frm.calculate_totals(); },
 
   validate(frm) {
+    // Skip validation if image is being updated
+    if (frm._design_image_updating) {
+      return true;
+    }
+    
+    // Date validation
     if (frm.doc.order_date && frm.doc.delivery_date) {
       const orderDate = frappe.datetime.str_to_obj(frm.doc.order_date);
       const deliveryDate = frappe.datetime.str_to_obj(frm.doc.delivery_date);
@@ -141,6 +210,8 @@ frappe.ui.form.on('Boutique Order', {
         return false;
       }
     }
+    
+    // Payment validation
     let total = frm.doc.total_amount || 0;
     let paid = 0;
     (frm.doc.payments || []).forEach(payment => paid += payment.amount || 0);
@@ -154,9 +225,37 @@ frappe.ui.form.on('Boutique Order', {
       frappe.validated = false;
       return false;
     }
+    
+    // Boutique validation - Critical for role-based access
     if (!frm.doc.boutique) {
-      frappe.msgprint("Please select a Boutique.");
+      frappe.msgprint({
+        title: "Boutique Required",
+        message: "Please select a boutique before saving the order.",
+        indicator: "red"
+      });
       frappe.validated = false;
+      return false;
+    }
+
+    // Additional validation: Check if user has permission for selected boutique
+    return validate_boutique_permission(frm);
+  },
+
+  before_save(frm) {
+    // Skip save if image is being updated
+    if (frm._design_image_updating) {
+      frappe.msgprint({
+        title: "Processing Image",
+        message: "Please wait while the image is being processed...",
+        indicator: "blue"
+      });
+      return false;
+    }
+    
+    // Ensure boutique is set based on user role before saving
+    if (!frm.doc.boutique) {
+      handle_boutique_visibility(frm);
+      frappe.msgprint("Please wait while we assign your boutique...");
       return false;
     }
   }
@@ -179,14 +278,36 @@ frappe.ui.form.on('Order Item', {
   },
 
   design_image(frm, cdt, cdn) {
+    // Prevent auto-save when image is attached
+    frm._design_image_updating = true;
+    
+    // Show processing indicator
+    frappe.show_alert({
+      message: "Processing design image...",
+      indicator: "blue"
+    });
+    
     setTimeout(() => {
-      show_image_previews(frm);
-      let grid = frm.fields_dict.order_items.grid;
-      let dialog = grid && grid.open_grid_row;
-      if (dialog && dialog.doc && dialog.doc.name === locals[cdt][cdn].name) {
-        show_dialog_image_preview(dialog, locals[cdt][cdn].design_image);
+      try {
+        show_image_previews(frm);
+        let grid = frm.fields_dict.order_items.grid;
+        let dialog = grid && grid.open_grid_row;
+        if (dialog && dialog.doc && dialog.doc.name === locals[cdt][cdn].name) {
+          show_dialog_image_preview(dialog, locals[cdt][cdn].design_image);
+        }
+      } catch (error) {
+        console.log("Error in design image processing:", error);
       }
-    }, 120);
+      
+      // Reset flag after processing with additional delay
+      setTimeout(() => {
+        frm._design_image_updating = false;
+        frappe.show_alert({
+          message: "Design image ready!",
+          indicator: "green"
+        });
+      }, 100);
+    }, 200);
   },
 
   garment_type(frm, cdt, cdn) {
@@ -205,8 +326,11 @@ frappe.ui.form.on('Order Item', {
               value: d.default_value || ''
             }));
             row.measurements_data = JSON.stringify(defaults);
-            frm.dirty();
-            frm.refresh_field('order_items');
+            // Only mark dirty and refresh if not updating design image
+            if (!frm._design_image_updating) {
+              frm.dirty();
+              frm.refresh_field('order_items');
+            }
           }
         }
       });
@@ -329,7 +453,10 @@ frappe.ui.form.on('Order Item', {
 
     function saveMeasurements() {
       row.measurements_data = JSON.stringify(measurements);
-      frm.dirty();
+      // Only mark dirty if not updating design image
+      if (!frm._design_image_updating) {
+        frm.dirty();
+      }
     }
 
     function loadPreviousOrders() {

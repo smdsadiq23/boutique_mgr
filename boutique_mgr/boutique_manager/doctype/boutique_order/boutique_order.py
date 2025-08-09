@@ -175,3 +175,148 @@ def get_measurements_from_order(customer, garment_type, order_name):
         if item.garment_type == garment_type and item.measurements_data:
             return item.measurements_data
     return "[]"
+
+@frappe.whitelist()
+def get_user_boutique_info():
+    """
+    Get boutique information for current user based on their role
+    Returns: {
+        "role": "Boutique Manager|Boutique Owner|Admin",
+        "boutiques": [...],
+        "auto_assign": True/False,
+        "boutique_id": "..." (if auto_assign is True)
+    }
+    """
+    current_user = frappe.session.user
+    user_doc = frappe.get_doc("User", current_user)
+    user_roles = frappe.get_roles(current_user)
+    
+    result = {
+        "role": None,
+        "boutiques": [],
+        "auto_assign": False,
+        "boutique_id": None,
+        "message": None
+    }
+    
+    # Check if Boutique Manager
+    if "Boutique Manager" in user_roles:
+        result["role"] = "Boutique Manager"
+        
+        # Find manager record
+        manager_list = frappe.get_all(
+            "Boutique  Manager",
+            filters={"email": user_doc.email},
+            fields=["name"]
+        )
+        
+        if manager_list:
+            manager_name = manager_list[0].name
+            
+            # Find boutique assigned to this manager
+            boutiques = frappe.get_all(
+                "Boutique Details",
+                filters={"manager": manager_name},
+                fields=["name", "botique_name"]
+            )
+            
+            if boutiques:
+                result["auto_assign"] = True
+                result["boutique_id"] = boutiques[0].name
+                result["message"] = f"Auto-assigned to: {boutiques[0].botique_name}"
+            else:
+                result["message"] = "No boutique assigned. Contact administrator."
+        else:
+            result["message"] = "Manager record not found. Contact administrator."
+    
+    # Check if Boutique Owner
+    elif "Boutique Owner" in user_roles:
+        result["role"] = "Boutique Owner"
+        
+        # Find owner record
+        owner_list = frappe.get_all(
+            "Boutique Owner",
+            filters={"email": user_doc.email},
+            fields=["name", "owner_name"]
+        )
+        
+        if owner_list:
+            owner_name = owner_list[0].name
+            
+            # Find all boutiques owned by this owner
+            boutiques = frappe.get_all(
+                "Boutique Details",
+                filters={"owner_name": owner_name},
+                fields=["name", "botique_name"],
+                order_by="botique_name"
+            )
+            
+            result["boutiques"] = boutiques
+            
+            if len(boutiques) == 0:
+                result["message"] = "No boutiques found. Create a boutique first."
+            elif len(boutiques) == 1:
+                result["auto_assign"] = True
+                result["boutique_id"] = boutiques[0].name
+                result["message"] = f"Auto-selected: {boutiques[0].botique_name}"
+            else:
+                result["message"] = f"Select from your {len(boutiques)} boutiques"
+        else:
+            result["message"] = "Owner record not found. Contact administrator."
+    
+    # Admin or System Manager
+    else:
+        result["role"] = "Admin"
+        result["message"] = "Full access - all boutiques available"
+    
+    return result
+
+@frappe.whitelist()
+def validate_user_boutique_access(boutique_id):
+    """
+    Validate if current user has access to the specified boutique
+    """
+    if not boutique_id:
+        return {"valid": False, "message": "Boutique ID is required"}
+    
+    current_user = frappe.session.user
+    user_roles = frappe.get_roles(current_user)
+    
+    # Admin always has access
+    if "System Manager" in user_roles or "Administrator" in user_roles:
+        return {"valid": True, "message": "Admin access granted"}
+    
+    try:
+        boutique_doc = frappe.get_doc("Boutique Details", boutique_id)
+    except frappe.DoesNotExistError:
+        return {"valid": False, "message": "Boutique not found"}
+    
+    user_doc = frappe.get_doc("User", current_user)
+    
+    # Check if Boutique Manager
+    if "Boutique Manager" in user_roles:
+        manager_list = frappe.get_all(
+            "Boutique  Manager",
+            filters={"email": user_doc.email},
+            fields=["name"]
+        )
+        
+        if manager_list and boutique_doc.manager == manager_list[0].name:
+            return {"valid": True, "message": "Manager access granted"}
+        else:
+            return {"valid": False, "message": "You are not the manager of this boutique"}
+    
+    # Check if Boutique Owner
+    if "Boutique Owner" in user_roles:
+        owner_list = frappe.get_all(
+            "Boutique Owner",
+            filters={"email": user_doc.email},
+            fields=["name"]
+        )
+        
+        if owner_list and boutique_doc.owner_name == owner_list[0].name:
+            return {"valid": True, "message": "Owner access granted"}
+        else:
+            return {"valid": False, "message": "You are not the owner of this boutique"}
+    
+    return {"valid": False, "message": "Insufficient permissions for this boutique"}

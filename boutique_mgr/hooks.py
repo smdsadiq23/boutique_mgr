@@ -90,7 +90,7 @@ app_include_js = "/assets/boutique_mgr/js/theme_toggle.js"
 # ------------
 
 # before_install = "boutique_mgr.install.before_install"
-# after_install = "boutique_mgr.install.after_install"
+after_install = "boutique_mgr.setup.install_roles.execute"
 
 # Uninstallation
 # ------------
@@ -124,13 +124,16 @@ app_include_js = "/assets/boutique_mgr/js/theme_toggle.js"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
+permission_query_conditions = {
+	"Boutique Details": "boutique_mgr.boutique_manager.doctype.boutique_details.boutique_details.get_permission_query_conditions",
+	"Customer": "boutique_mgr.boutique_manager.doctype.customer.customer_permissions.get_permission_query_conditions",
+	"Boutique Order": "boutique_mgr.boutique_manager.doctype.boutique_order.boutique_order_permissions.get_permission_query_conditions",
+	"Garment Type": "boutique_mgr.boutique_manager.doctype.garment_type.garment_type_permissions.get_permission_query_conditions",
+}
 #
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+has_permission = {
+	"Boutique Details": "boutique_mgr.boutique_manager.doctype.boutique_details.boutique_details.has_permission",
+}
 
 # Document Events
 # ---------------

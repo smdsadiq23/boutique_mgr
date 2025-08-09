@@ -1,7 +1,7 @@
 {
  "charts": [],
- "content": "[{\"id\":\"Cn5AnLpBlp\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Boutique Details\",\"col\":6}},{\"id\":\"bHG6mRtRZ4\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":6}},{\"id\":\"7eqKcumQKm\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pending Payments\",\"col\":6}}]",
- "creation": "2025-08-01 15:27:34.326929",
+ "content": "[{\"id\":\"Cn5AnLpBlp\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Boutique Details\",\"col\":6}},{\"id\":\"bHG6mRtRZ4\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":6}}]",
+ "creation": "2025-08-09 19:06:07.199738",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Quick Links",
-   "link_count": 4,
+   "link_count": 5,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -65,7 +65,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Boutique Manager",
+   "label": "Manager",
    "link_count": 0,
    "link_to": "Boutique  Manager",
    "link_type": "DocType",
@@ -73,7 +73,7 @@
    "type": "Link"
   }
  ],
- "modified": "2025-08-06 12:22:11.313791",
+ "modified": "2025-08-09 22:03:42.497381",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Owner Dashboard",
@@ -94,15 +94,6 @@
   }
  ],
  "sequence_id": 24.0,
- "shortcuts": [
-  {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Pending Payments",
-   "link_to": "Pending Payments",
-   "report_ref_doctype": "Boutique Order",
-   "type": "Report"
-  }
- ],
+ "shortcuts": [],
  "title": "Boutique Owner Dashboard"
 }

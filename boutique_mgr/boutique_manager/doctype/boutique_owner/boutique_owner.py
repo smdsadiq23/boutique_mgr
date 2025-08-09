@@ -7,15 +7,22 @@ class BoutiqueOwner(Document):
     def after_insert(self):
         # Create User if not exists and email is provided
         if self.email and not frappe.db.exists("User", {"email": self.email}):
+            # Ensure Boutique Owner role and profile exist
+            ensure_boutique_owner_role_exists()
+            
             user = frappe.get_doc({
                 "doctype": "User",
                 "email": self.email,
                 "first_name": self.owner_name,
                 "phone": self.phone,
                 "send_welcome_email": 1,
-                "role_profile_name": "Boutique Owner"  # ✅ Use Role Profile here
+                "role_profile_name": "Boutique Owner"  # Assign Role Profile
             })
             user.insert(ignore_permissions=True)
+            
+            # Assign Boutique Owner role directly as well
+            user.add_roles("Boutique Owner")
+            frappe.db.commit()
 
         # Send WhatsApp notification to admin
         frappe.logger().debug("Triggering WhatsApp")
@@ -48,3 +55,13 @@ class BoutiqueOwner(Document):
                 title="WhatsApp Notification Error",
                 message=f"Failed to send WhatsApp notification: {str(e)}"
             )
+
+def ensure_boutique_owner_role_exists():
+    """Ensure Boutique Owner role exists in the system"""
+    if not frappe.db.exists("Role", "Boutique Owner"):
+        frappe.get_doc({
+            "doctype": "Role",
+            "role_name": "Boutique Owner",
+            "description": "Role for Boutique Owners to manage their boutiques"
+        }).insert(ignore_permissions=True)
+        frappe.db.commit()

@@ -28,7 +28,7 @@
   {
    "fieldname": "boutique",
    "fieldtype": "Link",
-   "hidden": 1,
+   "in_list_view": 1,
    "label": "Boutique Details",
    "options": "Boutique Details"
   }
