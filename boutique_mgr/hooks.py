@@ -4,9 +4,19 @@ app_publisher = "Sada"
 app_description = "Boutique"
 app_email = "sadanand@cognitionx.tech"
 app_license = "mit"
-app_include_css = "/assets/boutique_mgr/css/customStyle.css"
+app_include_css = [
+    "/assets/boutique_mgr/css/customStyle.css",
+    "/assets/boutique_mgr/css/hide_kanban.css"
+]
 # web_include_css = "/assets/boutique_mgr/css/style.css"
-app_include_js = "/assets/boutique_mgr/js/theme_toggle.js"
+app_include_js = [
+    "/assets/boutique_mgr/js/theme_toggle.js",
+    "/assets/boutique_mgr/js/kanban_override.js",
+] 
+   
+
+
+
 # Apps
 # ------------------
 
@@ -129,7 +139,10 @@ permission_query_conditions = {
 	"Customer": "boutique_mgr.boutique_manager.doctype.customer.customer_permissions.get_permission_query_conditions",
 	"Boutique Order": "boutique_mgr.boutique_manager.doctype.boutique_order.boutique_order_permissions.get_permission_query_conditions",
 	"Garment Type": "boutique_mgr.boutique_manager.doctype.garment_type.garment_type_permissions.get_permission_query_conditions",
-}
+    "Alteration Details": "boutique_mgr.boutique_manager.doctype.alteration_details.alteration_details_permissions.get_permission_query_conditions",
+    "Order Item Board": "boutique_mgr.boutique_manager.doctype.order_item_board.order_item_board_permissions.get_permission_query_conditions",
+    "Boutique Vendor": "boutique_mgr.boutique_manager.doctype.boutique_vendor.boutique_vendor_permissions.get_permission_query_conditions",
+     }
 #
 has_permission = {
 	"Boutique Details": "boutique_mgr.boutique_manager.doctype.boutique_details.boutique_details.has_permission",
@@ -245,3 +258,18 @@ has_permission = {
 # }
 
 fixtures = ["Kanban Board", "Calendar View", "Report", "Workspace", "Dashboard Chart", "Dashboard", "Number Card"]
+# Document Events
+# ---------------
+# if your api.py is at boutique_mgr/api.py:
+doc_events = {
+    "Boutique Order": {
+        "after_insert": "boutique_mgr.api.sync_order_items",
+        "on_update": "boutique_mgr.api.sync_order_items",
+        "on_trash": "boutique_mgr.api.delete_order_items"
+    },
+    "Order Item Board": {
+        "on_update": "boutique_mgr.api.update_child_from_kanban"
+    }
+}
+
+

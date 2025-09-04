@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{boutique_order}-{####}",
+ "creation": "2025-08-21 11:34:12.735987",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "boutique_order",
+  "garment_type",
+  "quantity",
+  "delivery_date",
+  "status",
+  "title"
+ ],
+ "fields": [
+  {
+   "fieldname": "boutique_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "boutique order",
+   "options": "Boutique Order",
+   "reqd": 1
+  },
+  {
+   "fieldname": "garment_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "garment type",
+   "options": "Garment Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "quantity"
+  },
+  {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "delivery date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "status",
+   "options": "Draft\nDesign\nStitching\nQuality Check\nCompleted\nDelivered",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "title"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-04 15:55:58.673202",
+ "modified_by": "Administrator",
+ "module": "Boutique Manager",
+ "name": "Order Item Board",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "status"
+}

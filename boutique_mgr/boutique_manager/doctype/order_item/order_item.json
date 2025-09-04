@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2025-07-09 22:23:10.124268",
+ "creation": "2025-08-20 12:10:13.707960",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -10,6 +10,8 @@
   "quantity",
   "price_per_quantity",
   "total_amount",
+  "delivery_date",
+  "status",
   "design_image",
   "measurements",
   "measurements_data"
@@ -17,6 +19,7 @@
  "fields": [
   {
    "allow_in_quick_entry": 1,
+   "columns": 2,
    "fieldname": "garment_type",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -26,6 +29,7 @@
   },
   {
    "allow_in_quick_entry": 1,
+   "columns": 1,
    "default": "1",
    "fieldname": "quantity",
    "fieldtype": "Int",
@@ -34,6 +38,7 @@
    "reqd": 1
   },
   {
+   "columns": 2,
    "fieldname": "price_per_quantity",
    "fieldtype": "Currency",
    "in_list_view": 1,
@@ -41,6 +46,7 @@
    "reqd": 1
   },
   {
+   "columns": 2,
    "fieldname": "total_amount",
    "fieldtype": "Currency",
    "in_list_view": 1,
@@ -53,8 +59,7 @@
    "fieldtype": "Attach Image",
    "in_preview": 1,
    "label": "Design Image",
-   "make_attachment_public": 1,
-   "sticky": 1
+   "make_attachment_public": 1
   },
   {
    "fieldname": "measurements",
@@ -66,13 +71,30 @@
    "fieldtype": "Small Text",
    "hidden": 1,
    "label": "Measurements Data"
+  },
+  {
+   "columns": 2,
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Delivery Date",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nDesign\nStitching\nQuality Check\nCompleted\nDelivered",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-07-20 23:03:27.693216",
+ "modified": "2025-08-25 11:28:04.854313",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Order Item",

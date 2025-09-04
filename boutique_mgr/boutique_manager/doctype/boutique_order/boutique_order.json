@@ -11,11 +11,13 @@
   "order_date",
   "column_break_pnwa",
   "order_number",
-  "delivery_date",
-  "status",
   "section_break_ofjl",
   "order_items",
+  "custom_section_break_pdmew",
+  "discount",
+  "custom_column_break_gugd3",
   "total_amount",
+  "custom_section_break_tmb0o",
   "payments",
   "pending_amount"
  ],
@@ -25,24 +27,6 @@
    "fieldname": "order_date",
    "fieldtype": "Date",
    "label": "Order Date",
-   "reqd": 1
-  },
-  {
-   "fieldname": "delivery_date",
-   "fieldtype": "Date",
-   "in_filter": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Delivery Date",
-   "reqd": 1
-  },
-  {
-   "default": "Draft",
-   "fieldname": "status",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "label": "Status",
-   "options": "Draft\nDesign\nStitching\nQuality Check\nCompleted\nDelivered",
    "reqd": 1
   },
   {
@@ -109,44 +93,36 @@
   {
    "fieldname": "section_break_ofjl",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "discount",
+   "fieldtype": "Data",
+   "label": "Discount"
+  },
+  {
+   "fieldname": "custom_section_break_pdmew",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "custom_column_break_gugd3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_section_break_tmb0o",
+   "fieldtype": "Section Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_calendar_and_gantt": 1,
  "links": [],
- "modified": "2025-07-20 23:06:31.160954",
+ "modified": "2025-08-21 20:31:02.857231",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Order",
  "naming_rule": "Expression",
  "owner": "Administrator",
- "permissions": [
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "System Manager",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Boutique Manager",
-   "share": 1,
-   "write": 1
-  }
- ],
+ "permissions": [],
  "row_format": "Dynamic",
  "sort_field": "creation",
  "sort_order": "DESC",

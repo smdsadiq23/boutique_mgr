@@ -169,12 +169,38 @@ frappe.ui.form.on('Boutique Order', {
   setup(frm) {
     frm.calculate_totals = function () {
       let total = 0;
-      (frm.doc.order_items || []).forEach(item => total += item.total_amount || 0);
-      frm.set_value('total_amount', total);
+      (frm.doc.order_items || []).forEach(item => {
+        item.total_amount = (item.quantity || 0) * (item.price_per_quantity || 0);
+        total += item.total_amount || 0;
+    });
+     
+  //  get discount string
+  let discount_str = (frm.doc.discount || "").toString().trim();
+  let discount_value = 0;
 
+  if (discount_str.endsWith("%")) {
+    // % discount
+    let percent = parseFloat(discount_str.slice(0, -1));
+    if (!isNaN(percent)) {
+      discount_value = (total * percent) / 100;
+    }
+  } else {
+    // fixed amount discount
+    let fixed = parseFloat(discount_str);
+    if (!isNaN(fixed)) {
+      discount_value = fixed;
+    }
+  }
+      //NEW: calculate grand total after discount
+     let grand_total = total - discount_value;
+  if (grand_total < 0) grand_total = 0;
+
+  frm.set_value('total_amount', grand_total);
+      
       let paid = 0;
       (frm.doc.payments || []).forEach(payment => paid += payment.amount || 0);
-      frm.set_value('pending_amount', total - paid);
+      frm.set_value('pending_amount', grand_total - paid);
+
     };
   },
 
@@ -193,6 +219,10 @@ frappe.ui.form.on('Boutique Order', {
   order_items_remove(frm) { frm.calculate_totals(); setTimeout(() => show_image_previews(frm), 180); },
   payments_add(frm) { frm.calculate_totals(); },
   payments_remove(frm) { frm.calculate_totals(); },
+  //ADDED: recalculate totals if discount field changes
+  discount(frm) {
+    frm.calculate_totals();
+  },
 
   validate(frm) {
     // Skip validation if image is being updated
