@@ -364,3 +364,4 @@ def validate_user_boutique_access(boutique_id):
             return {"valid": False, "message": "You are not the owner of this boutique"}
     
     return {"valid": False, "message": "Insufficient permissions for this boutique"}
+

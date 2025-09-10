@@ -210,6 +210,55 @@ frappe.ui.form.on('Boutique Order', {
     }
   },
 
+   customer(frm) {
+    if (!frm.doc.customer) {
+      frm.set_value("boutique", null);
+      return;
+    }
+
+    frappe.db.get_value("Customer", frm.doc.customer, "boutique", function(r) {
+      let boutiques = [];
+      if (r && r.boutique) {
+        boutiques.push(r.boutique);
+      }
+
+      frappe.call({
+        method: "frappe.client.get_list",
+        args: {
+          doctype: "Boutique Order",
+          filters: { customer: frm.doc.customer },
+          fields: ["boutique"],
+          distinct: true
+        },
+        callback: function(res) {
+          if (res.message) {
+            res.message.forEach(row => {
+              if (row.boutique && !boutiques.includes(row.boutique)) {
+                boutiques.push(row.boutique);
+              }
+            });
+          }
+
+          frm.set_query("boutique", function() {
+            if (boutiques.length) {
+              return {
+                filters: [
+                  ["name", "in", boutiques]
+                ]
+              };
+            } else {
+              return {}; 
+            }
+          });
+
+          if (r && r.boutique) {
+            frm.set_value("boutique", r.boutique);
+          }
+        }
+      });
+    });
+  },
+
   refresh(frm) {
     handle_boutique_visibility(frm);
     setTimeout(() => show_image_previews(frm), 180);
