@@ -85,7 +85,7 @@ def create_boutique_permissions(doc):
 
     # Only create User Permissions for non-Boutique Details doctypes
     # Boutique Details creation will be handled by role permissions + server-side validation
-    doctypes = ["Customer", "Garment Type", "Boutique Order"]
+    doctypes = ["Customer", "Garment Type", "Boutique Order", "Alteration Details", "Order Item Board", "Boutique Vendor"]
 
     # Assign permissions to Owner (excluding Boutique Details to allow creation)
     if owner_user:

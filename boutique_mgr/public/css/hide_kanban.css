@@ -1,0 +1,8 @@
+/* Hide hearts */
+span.like-action.not-liked { display: none !important; }
+
+/* Hide plus icons inside Kanban cards */
+span.avatar.avatar-small { display: none !important; }
+
+/* Hide custom button group in Kanban header */
+div.page-head div.custom-btn-group { display: none !important; }

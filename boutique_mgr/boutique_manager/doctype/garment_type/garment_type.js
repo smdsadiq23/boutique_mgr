@@ -8,7 +8,6 @@ frappe.ui.form.on('Garment Type', {
   },
 
   before_save(frm) {
-    // Ensure boutique is set before saving, especially for quick entry
     if (frm.is_new() && !frm.doc.boutique) {
       return new Promise((resolve, reject) => {
         auto_assign_boutique(frm, resolve, reject);
@@ -17,7 +16,6 @@ frappe.ui.form.on('Garment Type', {
   }
 });
 
-// Auto-assign boutique for quick entry and before save
 function auto_assign_boutique(frm, resolve, reject) {
     frappe.call({
         method: "boutique_mgr.boutique_manager.doctype.garment_type.garment_type.get_user_boutique_info",
@@ -26,15 +24,12 @@ function auto_assign_boutique(frm, resolve, reject) {
                 const user_info = r.message;
                 
                 if (user_info.role === 'manager' && user_info.boutique) {
-                    // Manager: auto-assign their boutique
                     frm.set_value('boutique', user_info.boutique);
                     resolve();
                 } else if (user_info.role === 'owner' && user_info.boutique_count === 1 && user_info.boutique) {
-                    // Owner with single boutique: auto-assign
                     frm.set_value('boutique', user_info.boutique);
                     resolve();
                 } else if (user_info.role === 'owner' && user_info.boutique_count > 1) {
-                    // Owner with multiple boutiques: show message and reject save
                     frappe.msgprint({
                         title: __('Boutique Selection Required'),
                         message: __('Please select which boutique this garment type belongs to.'),
@@ -42,7 +37,6 @@ function auto_assign_boutique(frm, resolve, reject) {
                     });
                     reject();
                 } else {
-                    // No boutique found or access
                     frappe.msgprint({
                         title: __('No Boutique Access'),
                         message: __('You need to be assigned to a boutique to create garment types.'),
@@ -60,7 +54,6 @@ function auto_assign_boutique(frm, resolve, reject) {
     });
 }
 
-// Handle boutique visibility based on user role
 function handle_boutique_visibility(frm) {
     if (frm.is_new()) {
         frappe.call({
@@ -80,7 +73,6 @@ function handle_boutique_visibility(frm) {
     }
 }
 
-// Handle manager boutique (auto-assign and hide)
 function handle_manager_boutique(frm, user_info) {
     if (user_info.boutique) {
         frm.set_value('boutique', user_info.boutique);
@@ -89,7 +81,6 @@ function handle_manager_boutique(frm, user_info) {
     }
 }
 
-// Handle owner boutique (show dropdown if multiple)
 function handle_owner_boutique(frm, user_info) {
     if (user_info.boutique_count === 1) {
         frm.set_value('boutique', user_info.boutique);
@@ -98,8 +89,7 @@ function handle_owner_boutique(frm, user_info) {
     } else if (user_info.boutique_count > 1) {
         frm.set_df_property('boutique', 'hidden', 0);
         frm.set_df_property('boutique', 'reqd', 1);
-        
-        // Set filter to show only owner's boutiques
+
         frm.set_query('boutique', function() {
             return {
                 filters: [

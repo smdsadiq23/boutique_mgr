@@ -1,5 +1,4 @@
 {
- "app": "boutique_mgr",
  "charts": [
   {
    "chart_name": "Pending Payment",
@@ -7,7 +6,7 @@
   }
  ],
  "content": "[{\"id\":\"glGlcgNBQg\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Boutique Order\",\"col\":4}},{\"id\":\"8pE4ecrAdV\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":4}},{\"id\":\"X0BTqblELr\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"NcnNBTDwEC\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"D3eCBE9g37\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Calender View\",\"col\":4}},{\"id\":\"MxTU_HSAGG\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Order List View\",\"col\":4}},{\"id\":\"8kgf78_6pv\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Kanban View\",\"col\":4}},{\"id\":\"rikwVqXJZ-\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"NAxv_aMQ_H\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Pending Payment\",\"col\":12}}]",
- "creation": "2025-07-09 18:24:32.901590",
+ "creation": "2025-09-03 21:08:19.617685",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -18,7 +17,6 @@
  "indicator_color": "yellow",
  "is_hidden": 0,
  "label": "Boutique",
- "link_type": "DocType",
  "links": [
   {
    "hidden": 0,
@@ -53,6 +51,16 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Alteration Details",
+   "link_count": 0,
+   "link_to": "Alteration Details",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Reports",
    "link_count": 3,
    "link_type": "DocType",
@@ -64,7 +72,7 @@
    "is_query_report": 0,
    "label": "Pending Payments",
    "link_count": 0,
-   "link_to": "Pending Paymets",
+   "link_to": "Pending Payments",
    "link_type": "Report",
    "onboard": 0,
    "report_ref_doctype": "Boutique Order",
@@ -129,9 +137,19 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Alteration Details",
+   "link_count": 0,
+   "link_to": "Alteration Details",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2025-07-15 22:40:41.358722",
+ "modified": "2025-09-04 15:34:28.622388",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique",
@@ -156,9 +174,9 @@
   {
    "color": "Orange",
    "doc_view": "Kanban",
-   "kanban_board": "Boutique Order",
+   "kanban_board": "Order Items by Status",
    "label": "Kanban View",
-   "link_to": "Boutique Order",
+   "link_to": "Order Item Board",
    "stats_filter": "[]",
    "type": "DocType"
   },
@@ -175,9 +193,8 @@
    "doc_view": "List",
    "label": "Calender View",
    "type": "URL",
-   "url": "/app/boutique-order/view/calendar/Boutique"
+   "url": "/app/order-item-board/view/calendar/Order%20Item%20Board%20Calendar"
   }
  ],
- "title": "Boutique",
- "type": "Workspace"
+ "title": "Boutique"
 }

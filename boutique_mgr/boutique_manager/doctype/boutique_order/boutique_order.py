@@ -5,19 +5,51 @@ from frappe.utils import getdate
 class BoutiqueOrder(Document):
 
     def validate(self):
-        # Validate delivery date after order date
-        if self.delivery_date and self.order_date and getdate(self.delivery_date) <= getdate(self.order_date):
-            frappe.throw("Delivery Date must be after Order Date.")
+        # ✅ Validate delivery date after order date for each child row
+        if self.order_date:
+            for item in self.order_items:
+                if item.delivery_date and getdate(item.delivery_date) <= getdate(self.order_date):
+                    frappe.throw(
+                        f"Delivery Date for {item.garment_type} must be after Order Date."
+                    )
 
-        self.total_amount = sum(getattr(item, "total_amount", 0) for item in self.order_items)
-        total_payments = sum(getattr(p, "amount", 0) for p in (self.payments or []))
-        self.pending_amount = self.total_amount - total_payments
+                # ✅ Ensure status is set for each item (if missing)
+                if not item.status:
+                    item.status = "Draft"
 
-        if total_payments > self.total_amount:
-            frappe.throw("Total payments cannot exceed Total Amount.")
+            self.total_amount = sum(getattr(item, "total_amount", 0) for item in self.order_items)
+            discount_value = 0
 
-        if self.pending_amount < 0:
-            frappe.throw("Pending amount cannot be negative.")
+            if self.discount:
+                discount_str = str(self.discount).strip()
+
+                # Case 1: Percentage discount
+                if discount_str.endswith("%"):
+                    try:
+                        percent = float(discount_str[:-1])
+                        discount_value = (self.total_amount * percent) / 100
+                    except ValueError:
+                        frappe.throw("Invalid percentage discount format. Use e.g. '10%'.")
+
+                else:
+                    # Case 2: Fixed numeric discount
+                    try:
+                        discount_value = float(discount_str)
+                    except ValueError:
+                       frappe.throw("Invalid discount format. Use either '10%' or a fixed number.")
+
+
+            # ✅ Apply discount always (after checking)
+            self.total_amount = self.total_amount - discount_value
+
+            total_payments = sum(getattr(p, "amount", 0) for p in (self.payments or []))
+            self.pending_amount = self.total_amount - total_payments
+
+            if total_payments > self.total_amount:
+                frappe.throw("Total payments cannot exceed Total Amount.")
+
+            if self.pending_amount < 0:
+                frappe.throw("Pending amount cannot be negative.")
 
     def before_save(self):
         for item in self.order_items:
@@ -53,37 +85,38 @@ class BoutiqueOrder(Document):
         order_number = self.order_number
         boutique = self.boutique
         order_date = self.order_date
-        delivery_date = self.delivery_date
 
-        # Build order item lines
-        items_text = ""
-        for i, item in enumerate(self.order_items, start=1):
-            item_line = f"{i}. {item.garment_type} x{item.quantity} @ ₹{item.price_per_quantity:,.2f}"
-        #   items_text += item_line + "\n"
+        # Build order item lines (with delivery date per item)
         items_text = ""
         for idx, item in enumerate(self.order_items, 1):
-            item_text = f"{idx}. {item.garment_type} (Qty: {item.quantity}, ₹{item.total_amount:,.2f})"
-            
+            item_text = (
+                f"{idx}. {item.garment_type} "
+                f"(Qty: {item.quantity}, ₹{item.total_amount:,.2f}, "
+                f"Delivery: {item.delivery_date or 'N/A'})"
+            )
+
             # Add measurements if available
             if item.measurements_data:
                 try:
                     measurements = json.loads(item.measurements_data)
                     if measurements:
-                        meas_lines = "\n   ".join(f"- {m['parameter_name']}: {m['value']}" for m in measurements if m.get("value"))
+                        meas_lines = "\n   ".join(
+                            f"- {m['parameter_name']}: {m['value']}"
+                            for m in measurements if m.get("value")
+                        )
                         item_text += f"\n   📏 Measurements:\n   {meas_lines}"
                 except Exception:
                     pass  # fail silently if data is malformed
 
             items_text += item_text + "\n"
 
-        # Compose message
+        # Compose message (no parent delivery_date here)
         message = (
             f"🧵 *New Boutique Order Created!*\n"
             f"👤 Customer: {customer}\n"
             f"📦 Order #: {order_number}\n"
             f"🏢 Boutique: {boutique}\n"
-            f"📅 Order Date: {order_date}\n"
-            f"📦 Delivery Date: {delivery_date}\n\n"
+            f"📅 Order Date: {order_date}\n\n"
             f"💰 Total Amount: ₹{self.total_amount:,.2f}\n"
             f"🧾 Pending Amount: ₹{self.pending_amount:,.2f}\n\n"
             f"🧥 *Items Ordered:*\n{items_text}"
@@ -104,7 +137,12 @@ class BoutiqueOrder(Document):
             frappe.log_error(f"WhatsApp message failed: {str(e)}", "Boutique Order WhatsApp Error")
 
     def send_email_to_admin(self):
-        admin_email = "vishnubalannellipura@gmail.com"
+        current_user = frappe.session.user
+        admin_email = frappe.db.get_value("User", current_user, "email")
+
+        customer_doc = frappe.get_doc("Customer", self.customer)
+        customer_email = customer_doc.email
+
         subject = f"{self.boutique} - #{self.order_number}"
 
         items_html = ""
@@ -127,14 +165,20 @@ class BoutiqueOrder(Document):
             if item.design_image:
                 image_html = f"<br><img src='{item.design_image}' alt='Design Image' style='max-width:200px;margin-top:5px;border:1px solid #ccc;'>"
 
-            items_html += f"<li><strong>{item.garment_type}</strong> (Qty: {item.quantity}, ₹{item.total_amount:,.2f}){measurements_html}{image_html}</li>"
+            # Add delivery date per item
+            items_html += (
+                f"<li><strong>{item.garment_type}</strong> "
+                f"(Qty: {item.quantity}, ₹{item.total_amount:,.2f}, "
+                f"Delivery: {item.delivery_date or 'N/A'})"
+                f"{measurements_html}{image_html}</li>"
+            )
 
+        # Removed parent delivery date from header
         message = f"""
             <h3>New Order Created</h3>
             <p><strong>Customer:</strong> {self.customer}</p>
             <p><strong>Boutique:</strong> {self.boutique}</p>
             <p><strong>Order Date:</strong> {self.order_date}</p>
-            <p><strong>Delivery Date:</strong> {self.delivery_date}</p>
             <p><strong>Total:</strong> ₹{self.total_amount:,.2f}</p>
             <p><strong>Pending Amount:</strong> ₹{self.pending_amount:,.2f}</p>
             <p><strong>Items:</strong></p>
@@ -142,7 +186,7 @@ class BoutiqueOrder(Document):
         """
 
         frappe.sendmail(
-            recipients=[admin_email],
+            recipients=[admin_email, customer_email],
             subject=subject,
             message=message
         )
@@ -320,3 +364,4 @@ def validate_user_boutique_access(boutique_id):
             return {"valid": False, "message": "You are not the owner of this boutique"}
     
     return {"valid": False, "message": "Insufficient permissions for this boutique"}
+

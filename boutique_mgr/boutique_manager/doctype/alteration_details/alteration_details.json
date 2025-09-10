@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-12 16:48:46.992856",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "boutique_order",
+  "boutique",
+  "vendor",
+  "garment_details",
+  "grand_total",
+  "sent_date",
+  "return_date",
+  "alteration_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "boutique_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Boutique Order",
+   "options": "Boutique Order",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "label": "Vendor",
+   "options": "Boutique Vendor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "alteration_description",
+   "fieldtype": "Small Text",
+   "label": "Alteration Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sent_date",
+   "fieldtype": "Date",
+   "label": "Sent Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "boutique",
+   "fieldtype": "Link",
+   "label": "Boutique",
+   "options": "Boutique Details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "Grand Total",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "return_date",
+   "fieldtype": "Date",
+   "label": "Return Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "garment_details",
+   "fieldtype": "Table",
+   "label": "Garment Details",
+   "options": "Alteration Item",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-08-26 19:05:11.808180",
+ "modified_by": "Administrator",
+ "module": "Boutique Manager",
+ "name": "Alteration Details",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

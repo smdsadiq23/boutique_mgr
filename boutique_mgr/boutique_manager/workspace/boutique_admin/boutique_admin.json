@@ -1,19 +1,17 @@
 {
- "app": "boutique_mgr",
  "charts": [],
- "content": "[{\"id\":\"5JTF0sqUCR\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Boutique Admin</span>\",\"col\":12}},{\"id\":\"LkWKrh_qKt\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":4}}]",
- "creation": "2025-07-14 13:17:19.618200",
+ "content": "[{\"id\":\"LkWKrh_qKt\",\"type\":\"card\",\"data\":{\"card_name\":\"Quick Links\",\"col\":5}},{\"id\":\"fTqdOv_x7B\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"7GDHHW21Ao\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Boutique Owner\",\"col\":5}},{\"id\":\"iYkIxBciQ6\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Boutique\",\"col\":5}}]",
+ "creation": "2025-08-11 10:51:50.163493",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 1,
  "icon": "assign",
- "idx": 1,
+ "idx": 0,
  "indicator_color": "yellow",
  "is_hidden": 0,
  "label": "Boutique Admin",
- "link_type": "DocType",
  "links": [
   {
    "hidden": 0,
@@ -65,7 +63,7 @@
    "type": "Link"
   }
  ],
- "modified": "2025-07-15 22:29:44.256308",
+ "modified": "2025-08-13 09:32:06.038632",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Boutique Admin",
@@ -73,14 +71,24 @@
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
- "quick_lists": [],
+ "quick_lists": [
+  {
+   "document_type": "Boutique Owner",
+   "label": "Boutique Owner",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Boutique Details",
+   "label": "Boutique",
+   "quick_list_filter": "[]"
+  }
+ ],
  "roles": [
   {
-   "role": "Boutique Admin"
+   "role": "Boutique admin"
   }
  ],
  "sequence_id": 25.0,
  "shortcuts": [],
- "title": "Boutique Admin",
- "type": "Workspace"
+ "title": "Boutique Admin"
 }

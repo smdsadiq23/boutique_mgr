@@ -3,8 +3,77 @@
   "columns": [
    {
     "column_name": "Draft",
-    "indicator": "Orange",
+    "indicator": "Red",
     "order": "[]",
+    "parent": "Order Items by Status",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Design",
+    "indicator": "Pink",
+    "order": "[]",
+    "parent": "Order Items by Status",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Stitching",
+    "indicator": "Blue",
+    "order": "[\"700-customer700-9654125874-2025-09-04-0077\"]",
+    "parent": "Order Items by Status",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Quality Check",
+    "indicator": "Yellow",
+    "order": "[]",
+    "parent": "Order Items by Status",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Completed",
+    "indicator": "Light Blue",
+    "order": "[\"701-customer701-9647851365-2025-09-04-0079\"]",
+    "parent": "Order Items by Status",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   },
+   {
+    "column_name": "Delivered",
+    "indicator": "Green",
+    "order": "[]",
+    "parent": "Order Items by Status",
+    "parentfield": "columns",
+    "parenttype": "Kanban Board",
+    "status": "Active"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Kanban Board",
+  "field_name": "status",
+  "fields": "[\"boutique_order\",\"delivery_date\",\"garment_type\",\"quantity\"]",
+  "filters": "[]",
+  "kanban_board_name": "Order Items by Status",
+  "modified": "2025-09-04 18:14:24.206850",
+  "name": "Order Items by Status",
+  "private": 0,
+  "reference_doctype": "Order Item Board",
+  "show_labels": 1
+ },
+ {
+  "columns": [
+   {
+    "column_name": "Draft",
+    "indicator": "Orange",
+    "order": "[\n \"5111-customer511-9624785123-2025-08-31\",\n \"510-customer510-9654785896-2025-08-31\",\n \"502-customer502-9654125468-2025-08-30\",\n \"501-customer501-9654789658-2025-08-30\",\n \"486-customer400-9658785698-2025-08-29\",\n \"568-customer400-9658785698-2025-08-29\",\n \"4532-www11-8765765789-2025-08-26\",\n \"969-5654-6967967976-2025-08-26\",\n \"244-001-9635896587-2025-08-26\",\n \"232-customer361-8965896589-2025-08-26\",\n \"637-customer360-8596987458-2025-08-26\",\n \"000-000-6396857857-2025-08-26\",\n \"23-333-6395458956-2025-08-26\",\n \"352-customer352-6985458978-2025-08-26\",\n \"351-customer351-9638547859-2025-08-26\",\n \"350-customer350-6587896587-2025-08-26\",\n \"300-customer300-6598458965-2025-08-22\",\n \"300-customer300-6598458965-2025-08-22\",\n \"2112-z-9636963696-2025-08-22\",\n \"2112-z-9636963696-2025-08-22\",\n \"783-alteration-9685695841-2025-08-22\",\n \"783-alteration-9685695841-2025-08-22\",\n \"6556-customer202-8745895478-2025-08-22\",\n \"323-teat-9876698956-2025-08-21\",\n \"323-teat-9876698956-2025-08-21\",\n \"43-teat-9876698956-2025-08-21\",\n \"89-kanban-9636985478-2025-08-20\",\n \"89-kanban-9636985478-2025-08-20\",\n \"83-vishnu-9486972083-2025-08-20\",\n \"83-vishnu-9486972083-2025-08-20\",\n \"222-A-8596258574-2025-08-20\",\n \"222-A-8596258574-2025-08-20\"\n]",
     "parent": "Boutique Order",
     "parentfield": "columns",
     "parenttype": "Kanban Board",
@@ -13,7 +82,7 @@
    {
     "column_name": "Design",
     "indicator": "Red",
-    "order": "[]",
+    "order": "[\n \"512-customer512-9658745890-2025-08-31\",\n \"969-5654-6967967976-2025-08-26\"\n]",
     "parent": "Boutique Order",
     "parentfield": "columns",
     "parenttype": "Kanban Board",
@@ -22,7 +91,7 @@
    {
     "column_name": "Stitching",
     "indicator": "Orange",
-    "order": "[]",
+    "order": "[\n \"600-customer600-6985457896-2025-09-02\",\n \"511-customer511-9654785669-2025-08-31\",\n \"568-customer400-9658785698-2025-08-29\"\n]",
     "parent": "Boutique Order",
     "parentfield": "columns",
     "parenttype": "Kanban Board",
@@ -31,7 +100,7 @@
    {
     "column_name": "Quality Check",
     "indicator": "Pink",
-    "order": "[]",
+    "order": "[\n \"600-customer600-6985457896-2025-09-02\",\n \"550-customer500-9658745896-2025-09-02\",\n \"4532-www11-8765765789-2025-08-26\"\n]",
     "parent": "Boutique Order",
     "parentfield": "columns",
     "parenttype": "Kanban Board",
@@ -40,7 +109,7 @@
    {
     "column_name": "Completed",
     "indicator": "Cyan",
-    "order": "[]",
+    "order": "[\n \"236-new 400-6398569856-2025-08-27\"\n]",
     "parent": "Boutique Order",
     "parentfield": "columns",
     "parenttype": "Kanban Board",
@@ -60,6 +129,7 @@
   "doctype": "Kanban Board",
   "field_name": "status",
   "fields": "[\"customer\", \"delivery_date\", \"pending_amount\", \"status\", \"creation\", \"owner\"]",
+  "filters": null,
   "kanban_board_name": "Boutique Order",
   "modified": "2025-07-21 17:16:59.384508",
   "name": "Boutique Order",
