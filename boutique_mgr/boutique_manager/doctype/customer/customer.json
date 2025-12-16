@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "format:{customer_name}-{phone_number}",
  "creation": "2025-07-08 20:02:46.137356",
@@ -55,7 +56,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-30 11:56:00.399987",
+ "modified": "2025-09-12 11:53:20.366484",
  "modified_by": "Administrator",
  "module": "Boutique Manager",
  "name": "Customer",
@@ -106,7 +107,7 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "Boutique Admin",
+   "role": "Boutique admin",
    "share": 1,
    "write": 1
   }
