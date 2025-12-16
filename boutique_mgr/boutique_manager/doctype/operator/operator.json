@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-01 16:20:31.482572",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "name1",
+  "email",
+  "mobile",
+  "gender",
+  "target",
+  "passcode",
+  "roles",
+  "bonus",
+  "incentive"
+ ],
+ "fields": [
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "name"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "email"
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "mobile"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "gender",
+   "options": "Male\nFemale"
+  },
+  {
+   "fieldname": "target",
+   "fieldtype": "Data",
+   "label": "target"
+  },
+  {
+   "fieldname": "passcode",
+   "fieldtype": "Data",
+   "label": "passcode"
+  },
+  {
+   "fieldname": "roles",
+   "fieldtype": "Table",
+   "label": "roles",
+   "options": "Operator Roles"
+  },
+  {
+   "fieldname": "bonus",
+   "fieldtype": "Data",
+   "label": "bonus"
+  },
+  {
+   "fieldname": "incentive",
+   "fieldtype": "Data",
+   "label": "incentive"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-08 18:59:16.941352",
+ "modified_by": "Administrator",
+ "module": "Boutique Manager",
+ "name": "Operator",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
